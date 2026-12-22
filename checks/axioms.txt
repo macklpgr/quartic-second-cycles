@@ -1,0 +1,7 @@
+'SixPorts.compatibility' depends on axioms: [propext]
+'Collapse.four_to_three' does not depend on any axioms
+'Collapse.three_to_two' does not depend on any axioms
+'Collapse.two_pairs' does not depend on any axioms
+'Endpoint.endpoint_test' depends on axioms: [propext]
+'Endpoint.telescope' does not depend on any axioms
+'Endpoint.selection' depends on axioms: [propext]

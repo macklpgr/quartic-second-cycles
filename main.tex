@@ -1,271 +1,600 @@
 \documentclass[11pt,a4paper]{article}
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\ifdefined\pdfsuppressptexinfo\pdfsuppressptexinfo=15\fi
 \usepackage[margin=30mm,top=27mm,bottom=28mm,headheight=15pt,headsep=6mm]{geometry}
 \usepackage[T1]{fontenc}
 \usepackage[sc]{mathpazo}
-\usepackage{amsmath,amssymb,amsthm,booktabs,fancyhdr,xcolor,microtype}
+\usepackage{amsmath,amssymb,amsthm,booktabs,fancyhdr,xcolor,microtype,tikz}
 \usepackage[unicode=true,colorlinks=true,bookmarksopen=true]{hyperref}
 \definecolor{ink}{HTML}{242424}
 \definecolor{grayhead}{HTML}{494949}
-\hypersetup{pdftitle={Second Hamilton cycles from complementary circuits in quartic graphs},pdfauthor={Mack Grenfell},linkcolor=ink,citecolor=ink,urlcolor=ink}
+\hypersetup{linkcolor=ink,citecolor=ink,urlcolor=ink,pdftitle={Second Hamilton cycles from complementary circuits in quartic graphs},
+ pdfauthor={Mack Grenfell},pdfsubject={Version 2, 22 December 2026. AI-generated research and exposition. Partial automated checks.}}
 \pagestyle{fancy}\fancyhf{}\renewcommand{\headrulewidth}{0pt}
 \fancyhead[L]{\color{grayhead}\small\itshape Second Hamilton cycles in quartic graphs}
 \fancyhead[R]{\color{grayhead}\small\thepage}
 \fancypagestyle{first}{\fancyhf{}\fancyfoot[C]{\small\thepage}}
+\makeatletter
+\renewcommand\section{\@startsection{section}{1}{0pt}{-3ex plus -1ex minus -.2ex}{1.3ex plus .2ex}{\normalfont\Large\bfseries\color{ink}}}
+\renewcommand\subsection{\@startsection{subsection}{2}{0pt}{-2.2ex plus -.5ex minus -.2ex}{.7ex plus .2ex}{\normalfont\large\bfseries\color{ink}}}
+\makeatother
 \newtheorem{theorem}{Theorem}
 \newtheorem{lemma}[theorem]{Lemma}
 \newtheorem{proposition}[theorem]{Proposition}
 \newtheorem{corollary}[theorem]{Corollary}
-\newcommand{\F}{\mathbb F}
-\newcommand{\Z}{\mathbb Z}
-\newcommand{\E}{\mathbb E}
-\newcommand{\one}{\mathbf 1}
-\DeclareMathOperator{\rank}{rank}
+\newcommand{\F}{\mathbb F_2}
+\newcommand{\A}{\mathcal A}
+\newcommand{\D}{\mathcal D}
+\newcommand{\R}{\mathcal R}
+\newcommand{\B}{\mathcal B}
 \setlength{\emergencystretch}{1.5em}
 \setlength{\parindent}{1.25em}
-\widowpenalty=8000\clubpenalty=8000\raggedbottom
+\widowpenalty=9000\clubpenalty=9000\raggedbottom
 \linespread{1.055}
 \begin{document}
 \thispagestyle{first}
 \begin{center}
-{\fontsize{22}{27}\selectfont Second Hamilton cycles from\\complementary circuits in quartic graphs\par}
+{\fontsize{23}{27}\selectfont Second Hamilton cycles from\\complementary circuits in quartic graphs\par}
 \vspace{10pt}Mack Grenfell\par
-\vspace{3pt}{\small 21 December 2026}
+\vspace{3pt}{\small Version 2 \quad 22 December 2026}
 \end{center}
 \begin{abstract}
-Let $C$ be a Hamilton cycle of a simple quartic graph. We prove that a second Hamilton cycle exists if the complement of $C$ in the graph consists of at most three circuits. With two circuits the new cycle can retain any one prescribed edge of $C$. With four circuits, uniqueness forces their adjacency along $C$ to be a star. We prove a six-terminal path lemma and use a finite check to show that the central circuit must have at least eleven vertices. The main tool is a parity identity for partitions into two spanning $2$-factors, with local pairings prescribed at the vertices of a contact tree.
+Let $C$ be a Hamilton cycle in a simple quartic graph. Mark an edge $e$ of $C$ and any other edge $f$. If every circuit of the complementary $2$-factor contains an endpoint of $e$ or $f$, another Hamilton cycle retains $e$ and agrees with $C$ on whether to use $f$. For labelled loopless multigraphs this holds when the order exceeds twice the number of complementary circuits, a sharp condition. We prove the result by tracking cyclic orders in a binary parity identity. In a simple graph with four complementary circuits, uniqueness forces a star whose centre has at least twelve vertices. The last bound uses a finite calculation.
 \end{abstract}
-\section{Complementary circuits}
 
-Sheehan \cite{sh} asked whether every Hamiltonian simple $4$-regular graph contains a second Hamilton cycle. We count cycles by undirected edge sets. Colour a given Hamilton cycle $C$ red and the remaining edges green. Each vertex has green degree two. Write $q$ for the number of green circuits and form a simple graph $J$ on these circuits, joining two when a red edge passes between them. A run of a circuit is a maximal consecutive block of its vertices along $C$.
+Sheehan \cite{sheehan} asked whether every Hamiltonian simple $4$-regular graph has a second Hamilton cycle. Call a Hamilton cycle a \emph{tour}, counted by its undirected edge set. Fix a tour $C$, call its edges red, and colour the remaining edges green. The green graph is a spanning $2$-factor. Write $q$ for its number of circuits. An edge \emph{meets} a green circuit if at least one of its endpoints lies on that circuit.
 
-\begin{theorem}\label{main}
-Let $G$ be a finite simple quartic graph with Hamilton cycle $C$.
-\begin{enumerate}
-\item If $q\le3$, there is another Hamilton cycle. If $q=2$, every edge of $C$ lies on another Hamilton cycle.
-\item If $q=4$ and $C$ is unique, then $J=K_{1,3}$. Each leaf has at least three runs. The central circuit has at least eleven vertices.
-\end{enumerate}
+\begin{theorem}[Two marked edges]\label{two}
+Let $G$ be a finite loopless quartic multigraph with labelled edges and a tour $C$. Suppose $n=|V(G)|>2q$. Let $e\in C$ and $f\ne e$ be edges of $G$. If every green circuit meets $e$ or $f$, there is a tour $C'\ne C$ with
+\[
+ e\in C',\qquad f\in C'\ \Longleftrightarrow\ f\in C .
+\]
 \end{theorem}
 
-Only the lower bound on the size of the centre uses computer enumeration. The order of $G$ and the lengths of the leaf circuits are unrestricted. The four-circuit case with a larger centre and the general conjecture remain open here.
+In a simple graph $n\ge3q$. Two red edges can meet four green circuits. A red edge and a green edge can meet at most three. For $q\le3$ some choice always works. For $q=2$ a red edge joining the circuits lies on at least four tours, counting $C$, and on at least six if the graph has a Hamilton decomposition (Theorem~\ref{many}).
 
-Thomason's parity results \cite{th} concern odd degrees and decompositions into two Hamilton cycles. Our approach counts decompositions even when both factors are disconnected. A determinant detects whether changing local pairings joins the circuits into one trail. At the minimum possible number of circuits the determinant reduces to a spanning tree test. One step further, a single extra column records orientation. For background on graphs with few Hamilton cycles see \cite{gmz}.
+For $q=4$ the obstruction is a star of adjacencies between green circuits. Under uniqueness each leaf must occur in at least three runs along $C$. We exclude centres of size at most eleven by a finite calculation with no restriction on leaf lengths (Theorem~\ref{star}). The general star case and Sheehan's conjecture remain open here.
 
-\section{A transition identity}
-For the next two sections we allow labelled parallel edges and exclude loops. Let $G$ be connected and quartic on $n$ vertices. A partition $P$ is an unordered decomposition of its edges into two spanning $2$-factors. Write $c(P)$ for their total number of circuits, $m=\min_P c(P)$. A partition exists by alternating colours on an Euler tour. A transition is a pairing of the four incidences at a vertex. Write $p_v$ for the transition pairing the two edges of each factor in $P$.
-
-Work over $\F_2$. At $v$ the even incidence vectors modulo the all-ones vector form a plane $E_v$. Its three nonzero elements are the transitions, represented by either of their pairs. The dot product descends to an alternating form $\langle\ ,\ \rangle$ pairing distinct nonzero vectors to one. Let $L$ be the image in $\bigoplus_v E_v$ of the binary cycle space modulo the all-edges vector. Restriction is injective on this quotient since a locally constant edge labelling is constant by connectivity. Thus $\dim L=2n-n+1-1=n$. Each edge is counted twice in the sum of local forms, so $L=L^\perp$. Vectors in $L$ nonzero everywhere correspond bijectively to partitions.
-
-For local vectors $t_v$ write $D(t)$ for the determinant on $L$ of the $n$ rows $z\mapsto\langle t_v,z_v\rangle$. If any $t_v=0$ this vanishes. Otherwise its kernel consists of unions of the closed trails of the transition system, modulo all edges. Indeed the two incidence bits in each prescribed pair must agree. Hence $D$ indicates a single trail and is multilinear in the local vectors.
-
-\begin{lemma}\label{transition}
-Mark a set $T$ of vertices, $2|T|<n$. At each mark choose any linear operator $M_v$ on $E_v$. Put $t_v=M_vp_v$ there and $t_v=p_v$ elsewhere. Then $\sum_P D(t)=0$.
-\end{lemma}
-\begin{proof}
-It suffices to use $M_vx=b_v\langle a_v,x\rangle$ with $a_v,b_v$ nonzero, since such maps span. Put $r=n-|T|$. We may sum over $x\in L$ satisfying $\langle a_v,x_v\rangle=1$ on $T$, taking marked rows from $b$ and free rows from $x$. A zero free slot contributes zero. For $c=a,b$ let $L_c$ be the homogeneous kernel of the corresponding marked rows on $L$. Both have dimension at least $r$.
-
-An empty affine set gives zero. If $\dim L_a>r$, every monomial of the determinant, of degree at most $r$ in affine coordinates, misses a variable and sums to zero. If projection of $L_a$ onto the free slots has a kernel, equal contributions cancel in pairs. For $L_b$, excess dimension or a projection kernel makes every determinant singular. Thus we need only treat dimension $r$ and injective projections for both.
-
-The projected spaces are isotropic, since in each marked plane the corresponding homogeneous vectors lie on a common line. They are therefore self-orthogonal of half dimension. Write $A,B$ for their $2r$ by $r$ basis matrices and $J_0$ for the matrix interchanging the two coordinates in each free plane, in symplectic bases. Eliminate the independent marked rows for $b$, using lifts of the columns of $B$ as the remaining basis vectors. The free slots of $x$ have the form $x_0+Ay$. Summing over $y\in\F_2^r$ extracts the coefficient of $y_1\cdots y_r$, since the degree is at most $r$. Expanding the local pairings, this coefficient is
+\medskip
+\noindent\textit{Example.} Let $C$ visit $1,\ldots,9$ in order and let the green triangles be $147$, $258$ and $369$. The red edge $12$ meets the first two triangles. Marking $36$ in the third lets us forbid it. One resulting tour is
 \[
- \sum_I\det A_I\det B_{J_0I},
+ 1\,2\,3\,4\,7\,6\,5\,8\,9\,1 .
 \]
-where $I$ selects one row from each plane and $J_0I$ denotes its paired rows. Indeed each choice takes one coordinate of $Ay$ and the opposite row of $B$. The top coefficient of a product of linear forms is their determinant in characteristic two.
+It exchanges $45,78$ for $47,58$ and also illustrates retention of the two red marks $12,34$.
 
-We can sum over all $r$-subsets of rows. For either matrix, say $A$, one has $\det A_I=\det A_{J_0(I^c)}$. Singularity on the left means a nonzero vector of the column space supported in $I^c$. Singularity on the right means a nontrivial row dependence, equivalently a nonzero vector supported in $I^c$ orthogonal to that space. These are equivalent by self-orthogonality and dimension. Thus the added terms cancel under $I\mapsto J_0(I^c)$, which fixes precisely the original choices. Cauchy--Binet now gives $\det(A^\top J_0B)$. But $\dim(L_a\cap L_b)\ge n-2|T|>0$. A nonzero common vector projects nontrivially, so isotropy makes this determinant zero.
+\vfill
+\noindent{\small\textit{Contribution and checks.} Mack Grenfell is the contributor. Research, proofs, code and writing were primarily AI-generated. Checks include computation and partial Lean proofs. No human mathematical verification, peer review or priority is claimed. See Section~\ref{scope}.}
+\newpage
+
+\section{What the marks can enforce}\label{scopefirst}
+The \emph{circuit adjacency graph} has the green circuits as vertices. A red edge joining different circuits gives an adjacency. Ignore multiplicities. The graph is connected because $C$ is spanning. A \emph{run} of a green circuit is a maximal consecutive block of its vertices in the cyclic order of $C$.
+
+\begin{corollary}\label{edge}
+Assume $n>2q$. If $q\le2$, every red edge lies on another tour. For $q=3$ an exception is possible only when the circuit adjacency graph is a path and both ends of the edge lie on its middle circuit. For $q=4$, two red edges realising disjoint adjacencies can be retained together.
+\end{corollary}
+\begin{proof}
+For $q\le2$ choose a second red edge to cover any missed circuit. For $q=3$, if $e$ crosses between two circuits, take an edge from the third to either of them. If $e$ is internal to one circuit, take an edge between the other two whenever possible. The last claim is immediate from Theorem~\ref{two}.
 \end{proof}
 
-\section{Trees at the minimum}
-In the contact graph of $P$ the vertices are its circuits. Each vertex $v$ of $G$ gives an edge between the two circuits through $v$. Denote its incidence row by $h_v$, with one common coordinate omitted. This identifies the even-weight space on the circuits with $\F_2^{c(P)-1}$.
-
-\begin{proposition}\label{tree}
-Suppose $2(m-1)<n$. Mark $m-1$ vertices and prescribe a monochromatic transition at each. Evenly many minimum partitions have these transitions and have the marked contacts forming a spanning tree.
-\end{proposition}
-\begin{proof}
-At each mark take the two other transitions for $a_v,b_v$ in the rank-one case of Lemma~\ref{transition}. A single trail needs at least $c(P)-1$ mergers, so $c(P)=m$ and every mark must switch. This excludes $p_v=b_v$, while $p_v=a_v$ gives a zero slot. Thus precisely the prescribed transitions survive, provided the contacts form a tree. Connectivity is necessary and a tree suffices since each switch then joins two different trails.
-\end{proof}
-
-We may sum over any local choices at any mark. The tree indicator is the determinant on the $h_v$. We may also use repeated marks in this determinant since their rows are proportional. For a circuit indexed by $i$ and an edge $e$ put $z(e)_i=[e\text{ belongs to circuit }i]$. For incident $e,f$ at $v$, $z(e)+z(f)$ is $h_v$ before coordinate deletion if the colours differ, zero otherwise. This is a local test. By telescoping along an edge chain we may use arbitrary such differences for rows, in combination with any other allowed rows.
-
-In particular the number of minimum partitions separating $m$ marked edges into distinct circuits is even. Use their $m$ unit rows, add all columns into one to create a column of ones, then subtract the first row from the others and expand. With $m-1$ edge marks one may append the full contact row of a vertex $v$ instead of the last unit row. It has even weight, so the same expansion applies. The determinant then requires the marks to be distinct in circuit and $v$ to lie on the remaining circuit. Summing the first result over all sets of $m$ edges counts each partition with multiplicity the product of its circuit lengths. Hence evenly many minimum partitions have all circuits odd.
-
-In the Hamiltonian simple case $m-1\le q\le n/3$, so the hypothesis holds. For a Hamilton decomposition on at least three vertices, $m=2$. The total count is even by the tree test with one arbitrary contact. The number putting any two specified edges together is even as well, by subtracting the separated count. This recovers the labelled version needed below.
-
-\subsection{At most three circuits}
-One green circuit itself gives a second cycle. If at most one green circuit is odd, take a green matching covering all vertices except possibly one. In the union with $C$, fix an initial directed red edge starting at the exception if present. The rotation graph on spanning paths starting with this edge joins a path to each path obtained by connecting its end to an internal vertex and reversing the subsequent segment. These moves are reversible. The terminal vertex has degree three, so the number of moves is two minus the indicator of adjacency to the start. The odd-degree paths correspond bijectively to cycles through the fixed edge, proving evenness. The same proof works for two odd green circuits joined by a red edge, leaving its two ends unmatched and fixing it first. This covers $q=2$.
-
-Suppose $q=3$ and $C$ unique. Then $m=4$, since a smaller partition would have a Hamilton factor and its complement is fixed. All other minima have two circuits per factor. If all green circuits are odd then $n$ is odd, making the given partition the only all-odd minimum, a contradiction. If exactly two are odd, fix an edge of the even circuit and its endpoint $v$. Use the vertex version above with this edge and sum over the other two unordered edge marks. Each partition contributes the product of lengths of its two circuits avoiding $v$. This is odd for the given partition. In every other minimum the lengths in a factor have equal parity since $n$ is even. Thus the other odd contributions are exactly the all-odd minima, an even number. This is again impossible.
-
-\section{Retaining an edge}
-We give the stronger path statement. Let $H$ be simple with two terminals $s,t$ of degree three and all other degrees four. A spanning $s$--$t$ path $P$ whose unused edges form two circuits has a different spanning path with the same ends. Deleting a prescribed edge of $C$ gives the desired application.
-
-\begin{lemma}\label{cut}
-In a loopless graph with $n$ vertices and $2n-3$ edges fix distinct roots $b,c$. Let $h_{ij}$ count modulo two the spanning $i$--$j$ paths whose remaining edges form a two-component forest separating the roots. Then $h_{ij}+h_{i\ell}+h_{j\ell}=0$ for distinct $i,j,\ell$.
-\end{lemma}
-\begin{proof}
-Use one row per edge $uv$ with entries $x_v R_u+x_u R_v+B_u+B_v$, where letters denote columns. Let $F$ sum $\prod x_v^{\deg_T(v)}$ over spanning trees $T$ with the required complementary forest. Deleting $R_b,B_b,B_c$ gives determinant $F/\prod_{v\ne b}x_v$. Indeed scale each remaining $R_v$ by $x_v$ and expand in the two groups of columns. The incidence minors with one root per component detect the indicated forests by leaf elimination.
-
-The column relation $\sum_v(x_v+x_b)(R_v+x_bB_v)=0$ follows on each row. Keeping the columns other than $R_b,B_b,R_c,B_c$ fixed and cancelling $x_c+x_b$ shows that adjoining $R_c$ gives $x_b$ times the determinant for adjoining $B_c$. Thus deleting $R_b,R_c,B_b$ gives $Q=F/\prod_v x_v$. Translating every variable by the same indeterminate just adds a multiple of $B_v$ to each retained $R_v$. Hence $\sum_v\partial_v Q=0$. The coefficient of $\prod_{v\ne i,j}x_v$ in $Q$ is $h_{ij}$ by the tree degrees. Extracting $\prod_{v\notin\{i,j,\ell\}}x_v$ in the derivative identity gives the assertion, since differentiating a square gives zero.
-\end{proof}
-
-Assume $P$ unique. If the terminals are on different unused circuits, delete one unused edge at each and root the two resulting paths away from $s,t$. Now $h_{st}=1$, but a degree-two nonroot must be a path endpoint because the forest needs an edge there. This contradicts Lemma~\ref{cut}. The same argument works if $st$ is unused, deleting it and an edge of the other circuit.
-
-Otherwise both terminals lie on the same unused circuit and $st$ is absent. Let $a,i$ be the unused neighbours of $s$. Delete $sa$ and an edge $f$ of the other circuit with endpoint $k$. Take roots $t,k$. Again $h_{st}=1$ and $s$ must be an endpoint, so $h_{si}=1$.
-
-Closing at $si$ identifies these paths with Hamilton cycles $Z$ of $H$ avoiding $sa$ whose complements are an $s$--$t$ path and one circuit containing $f$. Indeed no spanning $s$--$i$ path uses $si$. By degrees the complement of $Z$ contains a terminal path, and it must have a circuit or uniqueness would leave $Z$ equal to the disconnected complement of $P$. The edge $sa$ is on that path. Deleting $sa,f$ and adding $si$ must break every circuit, forcing exactly one containing $f$. Conversely this operation attaches the isolated $s$ to one of the two remaining paths, keeping $t,k$ separated, as required.
-
-Restore a new edge $e=st$. Now $m=3$, since a Hamilton decomposition would contradict uniqueness of $P$ on removing $e$. At $s$ prescribe the pairing of $e$ with $sa$, and use $z(f)+z(e)$ as second row. The original partition fails the prescription. Every other minimum has a Hamilton cycle avoiding $e$, and the test requires it to avoid $sa$ with $f$ on the circuit not containing $e$ in the other factor. These are exactly the cycles counted by $h_{si}$. Proposition~\ref{tree} makes their count even, a contradiction.
-
-\section{One circuit above the minimum}
-Assume now $q=4$ and $C$ unique. Then $n\ge12$ and every partition with at most five circuits is the given $1+4$ partition or has type $2+2$ or $2+3$, where the summands count circuits of each factor. We refer to the latter two types as balanced. In the following calculation, colours refer to the factors of the partition being evaluated.
-
-Orient each circuit arbitrarily. At $v$ let $\tau_v$ be the switch from $p_v$ which pairs each incoming edge with the outgoing edge of the other colour. For a mark with operator $M$ set
-\[
- s=\langle p_v,Mp_v\rangle,\qquad \nu=\langle\tau_v,Mp_v\rangle .
-\]
-The pairs $(0,0),(0,1),(1,0),(1,1)$ represent respectively a zero vector, no change, the direction-preserving switch and the direction-reversing switch.
-
-\begin{lemma}\label{lift}
-At each of four marks take the row $s h_v$ for a five-circuit partition, and $(s h_v,\nu)$ for a four-circuit partition. The sum of the four-row determinants over these partitions is zero, even for repeated marks.
-\end{lemma}
-\begin{proof}
-For distinct marks apply Lemma~\ref{transition}. Four changes can join at most five circuits. With five the contact tree calculation applies. With four, a disconnected contact graph gives zero on both sides. A connected one has a unique cycle $Z$, possibly two parallel edges. Expansion along the extra column gives
-\[
- \sum_{i\in Z}\nu_i\prod_{j\ne i}s_j ,
-\]
-since precisely the deletions on $Z$ leave trees. This counts a single trail. A zero slot kills it, and a single unchanged contact must be on $Z$, with all other contacts switched. Two unchanged contacts cannot work. If all switch, absorb the attached trees one leaf at a time, reversing each leaf orientation if necessary. On each remaining circuit there are two arcs between its two cycle contacts. Traversing the contact cycle in a fixed order, a preserving switch keeps the traversal direction relative to the local orientation and a reversing switch toggles it. The two possible initial arcs are interchanged after one lap precisely for an odd number of reversing switches. This is exactly the one-trail condition.
-
-A repeated mark kills the five-circuit determinant. For four circuits, three equal locations or two repeated pairs give zero by dimension. With one pair at $v$, expansion gives the tree determinant on the three distinct marks times $s_1\nu_2+s_2\nu_1$ and the switch bits at the two other marks. Changing $\tau_v$ to the other switch adds $s_i$ to $\nu_i$, so the multiplier depends only on the local transitions. Whenever four-circuit partitions occur they are minimum, so Proposition~\ref{tree} gives zero in sum.
-\end{proof}
-
-\subsection{Two separated edges}
-Suppose two red edges meet four different green circuits. Follow $C$ from the first edge to the second, numbering successive vertices $0,\ldots,l+1$. Here $l\ge2$ and we write $e_t=\{t,t+1\}$. In each partition put $x_a=[e_{a-1},e_a\text{ differ in colour}]$ for $1\le a\le l$.
-
-At every vertex fix a linear map cycling the three nonzero transitions. Its switch bit is one. Denote its row by $H_v$, thus $h_v$ with a possible extra coordinate. At internal vertex $a$ let $d_a$ pair the two path edges. For the operator $z\mapsto d_a\langle d_a,z\rangle$ write $A_a$ for its row. At five circuits $A_a=x_aH_a$. At four it is $x_aH_a+\delta_a\epsilon$ with $\epsilon$ the last unit vector and $\delta_a=0$ if $x_a=0$.
-
-Use exterior products over $\F_2$, evaluating four rows as a determinant. Write
-\[
- Q=H_0+H_1,\quad R=H_l+H_{l+1},\quad
- W=H_1\wedge H_l+\sum_a A_a\wedge(H_1+H_l)+\sum_{a<b}A_a\wedge A_b .
-\]
-Lemma~\ref{lift} gives $\sum_P Q\wedge R\wedge W=0$, with the sum restricted to the four- and five-circuit partitions.
-
-We can drop every $\delta_a\epsilon$. Two such terms vanish together. The coefficient of a single error is the three-row determinant on
-\[
- h_0+h_1,\quad h_l+h_{l+1},\quad h_1+h_l+\sum_{b\ne a}x_b h_b .
-\]
-The first two rows are differences within the colours opposite to their respective edges. In type $2+2$ independence therefore requires opposite end colours, and then their span contains every within-colour difference. All $h_v$ coincide modulo this span. Since $\sum_b x_b=1$ and an error requires $x_a=1$, the third row vanishes in the quotient.
-
-Suppose $Q,R$ independent, as otherwise the summand is zero. In the quotient by them, the $H_v$ take at most two values. Indeed the functional summing entries in one colour on the original even-weight space, ignoring any extra bit, is one on all $H_v$ and zero on $Q,R$. The two vectors with value one in this binary plane are independent. Put $\Delta_t=[H_t\ne H_{t+1}\text{ in the quotient}]$. The determinant of $H_i,H_j$ in the quotient for $i<j$ is $\sum_{i\le t<j}\Delta_t$. Thus
-\[
- Q\wedge R\wedge W=\sum_{t=1}^{l-1}\Delta_t
- \left(1+\sum_{a\le t}x_a\right)\left(1+\sum_{b>t}x_b\right).
-\]
-Indeed the linear terms compare each $H_a$ with both ends, while the quadratic terms count intervals containing $t$. The two factors select exactly those edges having the colour of both end edges.
-
-If the ends have the same colour, in type $2+3$ independence forces the opposite colour to have three circuits and $Q,R$ span all its differences. In type $2+2$ their projections span the opposite colour's one-dimensional difference space and their span contains $\epsilon$. In both cases each selected edge has $\Delta_t=0$. Thus all balanced contributions vanish. In the original partition all $x_a=0$ and the determinant is one, from the four distinct contacts with $C$. This contradiction excludes two disjoint edges of $J$. A connected graph on four vertices with no disjoint edges is a star.
-
-\section{Three visits to a leaf}
-A leaf $L$ is attached to the rest of the graph by red edges only. If it occurs in $k$ runs, there are $2k$ such edges. Label their incidences in $L$ as ports, distinguishing the two incidences of a singleton run. Closing up the exterior paths of $C$ gives a matching $N$ of the ports. Add its labelled links to the graph on $L$. The result has a Hamilton decomposition into the green circuit and the closed red paths. For $k=1$ or $2$, the parity for Hamilton decompositions with all links together supplies another such decomposition. Expanding its links gives a second Hamilton cycle of $G$, since a factor through all links determines the decomposition. Hence $k\ge3$.
-
-\begin{lemma}\label{ports}
-If $C$ is unique and $L$ has three runs, all but at most three of the fifteen port pairs admit a spanning path in $L$ between their vertices. The exceptional pairs are disjoint as pairs of labels.
-\end{lemma}
-\begin{proof}
-For a matching $V$ of the six ports into pairs, let $l(V)$ be the parity of Hamilton decompositions after adding its three labelled links with all links in one factor. A loop makes this count zero. We have $l(N)=1$ by uniqueness. If $l(V)=1$, each link of $V$ can occur alone in one factor of some Hamilton decomposition. Indeed the other two links occur together evenly often by the prescribed-edge parity. Deleting the lone link leaves a spanning path on the leaf. This argument allows parallel edges.
-
-Write $K(U,V)=1$ if the perfect matchings $U,V$ have no pair in common, and zero otherwise. Then $l(V)=\sum_U a_U K(U,V)$ over $\F_2$: $a_U$ counts covers of $L$ by three disjoint paths pairing its ports as $U$ whose remaining edges form a Hamilton cycle. A singleton pairs its two labels. Joining such a cover with $V$ yields a single cycle precisely when $U\cup V$ is a six-cycle, equivalently when no pair is shared. This also accounts for a loop in the closure.
-
-Here is the small compatibility calculation. Write $123456$ for $12|34|56$, and take
-\[
- (B_1,B_2,B_3,B_4)=(123456,123546,132456,132546).
-\]
-Then $K(U,V)=\sum_{i=1}^4 K(U,B_i)K(B_{5-i},V)$. For a direct check, in lexicographic order of matchings (smaller member first, pairs sorted), the four-bit strings $K(U,B_i)$ read as hexadecimal digits are
-\[
- 1,\ 2,\ 3,\ 4,\ 8,\ {\rm C},\ 5,\ {\rm E},\ {\rm B},\ {\rm A},\ {\rm D},\ 7,\ {\rm F},\ 9,\ 6 .
-\]
-Taking the dot product with the reversed string gives one exactly on disjoint pairs of matchings. The file \texttt{six.py} checks the 225 entries. If two missing pairs share a label, rename them $12$ and $13$. All four $l(B_i)$ vanish by the lone-link argument. The identity now makes $l$ identically zero, contradicting $l(N)=1$.
-\end{proof}
-
-\subsection{The central circuit}
-Write $X$ for the central circuit. Each run of a leaf is separated from the next leaf run by at least one vertex of $X$, so $|X|\ge9$. Suppose all three leaves have three runs and $|X|=9$ or $10$. At each vertex of $X$ record the two red incidences as an unordered pair of symbols. Symbols $0,1,2$ identify the leaves and symbol $3$ means an edge internal to $X$. Each leaf symbol occurs six times. For $|X|=9$ there are no internal edges. For $|X|=10$ there is one, giving two symbols $3$ at distinct vertices.
-
-For each leaf, regard its six occurrences as distinct ports and forbid any matching on them. By Lemma~\ref{ports} we may include all exceptional pairs in this matching. We seek a pair of allowed ports per leaf, with distinct central endpoints within each pair (different pairs may share an endpoint), such that adding the three corresponding edges to a subset of the green cycle on $X$ gives a Hamilton cycle on $X$. Replace each added edge by the two corresponding red edges and a spanning path of its leaf. This gives a second tour since it crosses each leaf cut twice.
-
-\begin{proposition}\label{finite}
-Every cyclic list just described admits the required three pairs for every choice of forbidden matchings.
-\end{proposition}
-\begin{proof}
-We give the exhaustive verification in \texttt{verify.cpp}. Generate the sorted pairs in sequence, using the indicated symbol counts. For ten vertices rotate the first occurrence of $3$ to the first position. Introduce leaf symbols in order of first occurrence, breaking a simultaneous first appearance by either labelling. These symmetries preserve the test.
-
-Start with no forbidden pairs fixed. Try one pair per leaf outside the current partial matchings. For each triple let $d_i$ be the degree it uses at position $i$. If a degree exceeds two discard it. Try either bit for the last green edge. The bit on edge $i,i+1$ must be two minus $d_i$ minus the preceding bit. Reject nonbits and require agreement at closure. Test connectivity of the resulting degree-two graph by propagating reachability from vertex zero for $|X|$ passes.
-
-Upon finding a witness, every completion of the partial matchings that destroys it must forbid one of its three pairs. Branch on each such pair whose ports are both still free in its leaf, adding it to the partial matching. If none is free the witness is permanent. Recurse until all branches succeed or no witness exists. Each branch fixes one further forbidden pair, so the depth is at most nine. The complete run gives
 \begin{center}
-\begin{tabular}{rrr}
+\begin{tikzpicture}[x=1cm,y=1cm,ring/.style={draw,circle,minimum size=6.5mm,inner sep=0pt,fill=white},font=\small]
+\draw[line width=1.35pt] (0,0)--(1.2,0) (2.4,0)--(3.6,0);
+\draw (1.2,0)--(2.4,0);
+\foreach \x/\a in {0/A,1.2/B,2.4/D,3.6/E} \node[ring] at (\x,0){$\a$};
+\node at (.6,.29){$e$}; \node at (3,.29){$f$};
+\draw (6.5,0)--(7.85,0)--(9.2,0) (7.85,0)--(7.85,.96);
+\foreach \x/\y/\a in {6.5/0/A,7.85/0/X,9.2/0/B,7.85/.96/D} \node[ring] at (\x,\y){$\a$};
+\node at (1.8,-.77){Two disjoint adjacencies};
+\node at (7.85,-.77){Three leaves at $X$};
+\end{tikzpicture}
+
+\small Each circle represents a green circuit. The left graph may have further edges.
+\end{center}
+Every connected graph on four vertices contains a spanning path or is a star. Indeed a spanning tree is a path or a star, and adding any leaf-to-leaf edge to a star creates a spanning path. Thus only the right-hand picture can survive uniqueness.
+
+\subsection{Why the strict inequality matters}
+Let $C$ visit $1,\ldots,2q$ in order, returning to $1$. Each pair in the second column carries two labelled green edges, forming a digon. In every row the two specified red edges meet all green circuits and force the original tour.
+\begin{center}
+\begin{tabular}{clll}
 \toprule
-$|X|$ & Lists tested & Lists failing\\\midrule
-9 & 96,698 & 0\\
-10 & 979,650 & 0\\\bottomrule
+$q$ & Green digons & Red marks & Forced edges or paths\\
+\midrule
+1 & $12$ & both copies & whole red digon\\
+2 & $12,34$ & $12,34$ & $23,41$\\
+3 & $13,24,56$ & $12,56$ & $45,61$ and $1$--$2$--$3$--$4$\\
+4 & $17,28,35,46$ & $12,34$ & $23,67$ and the two side paths\\
+\bottomrule
 \end{tabular}
 \end{center}
-The lists include repeated descriptions of equivalent graphs. The search requires no bound on the number of vertices in a leaf.
-\end{proof}
+For $q=2,3$ use the two-edge cut at the last digon. For $q=4$ the cut around $\{3,4,5,6\}$ forces $23,67$. On the two sides the only spanning paths with the prescribed ends and marks run $3$--$4$--$5$--$6$ and $7$--$8$--$1$--$2$. In particular, no change of a parallel-edge label is possible.
+\newpage
 
-This excludes nine central vertices. At ten the only remaining run counts are $3,3,4$.
+\section{Parity of local changes}\label{parity}
+We prove Theorem~\ref{two} in Sections~\ref{parity}--\ref{end}. A \emph{partition} $P$ is an unordered pair of complementary spanning $2$-factors of $G$. Its two colours are local to $P$. Let $c=c(P)$ be the total number of circuits in the factors. A partition with $c=2$ is a Hamilton decomposition. The original partition $P_0$ has $c=q+1$.
 
-\subsection{A leaf with four runs}
-It remains to exclude ten central vertices with leaf run counts $3,3,4$. Write $A,B,D$ for the leaves in this order. Every red incidence at the centre goes to a leaf. Call a central vertex with both red edges into the same leaf a connector of that leaf.
+At a vertex $i$ the even subsets of the four incident half-edges, modulo the full set, form a plane over $\F$. Its three nonzero vectors represent the three pairings, each represented by either of its pairs. The dot product descends to an alternating form $\langle\, ,\,\rangle$ taking value one on distinct nonzero vectors. Write $p_i$ for the pairing within the colours of $P$.
 
-\begin{lemma}
-Two connectors of $A$ cannot be consecutive on the green central circuit. The same holds for $B$.
+The image $L$ of the binary cycle space in the sum of these planes has dimension $n$. Indeed the cycle space has dimension $2n-n+1$, and by connectivity only the empty and full edge sets map to zero. Each common edge contributes twice to the sum of local products. Thus $L=L^\perp$. Vectors of $L$ nonzero in every plane correspond bijectively to partitions, since a representative has degree two everywhere and its only other representative is its complement.
+
+Take a $2n$ by $n$ basis matrix $A$ of $L$, in symplectic coordinates. For a list $y$ of local vectors define
+\[
+ F_A(y)=\det[\langle y_i,A_i^{(j)}\rangle]_{i,j},
+\]
+where $A_i^{(j)}$ denotes the local part of column $j$. A zero entry $y_i$ kills the determinant. Otherwise the kernel consists of unions of the closed trails determined by the pairings, modulo all edges. Indeed the bits on each pair of half-edges must agree. Thus $F_A$ indicates a single trail and is multilinear in the local vectors.
+
+\begin{lemma}[Transition parity]\label{trans}
+At $r$ distinct vertices with $2r<n$, apply fixed linear maps to the pairings $p_i$, leaving the rest unchanged. The sum of $F_A$ on the resulting lists over all partitions is zero in $\F$.
 \end{lemma}
 \begin{proof}
-For $A$, the exterior matching $N$ in Lemma~\ref{ports} contains a pair at each connector. Keep the remaining pair and replace the two connector pairs by either of the two cross-pairings to get $V,W$. Then $l(N)+l(V)+l(W)=0$: for each internal pairing $U$ the three compatibilities sum to zero. Indeed if $U$ contains the fixed pair all vanish, and otherwise its unique pair disjoint from the fixed pair rules out exactly one matching. As $l(N)=1$, we may assume $l(V)=1$. One cross-link can be alone in one factor. In the other factor expand the fixed link along its original exterior path. Expand the other cross-link through the two connectors joined by their green edge. The fixed exterior path covers the entire exterior except for the two connectors, so this is a new Hamilton cycle.
-\end{proof}
+It suffices by multilinearity to use invertible maps. These span all binary two-by-two matrices, since adding the identity to a shear gives an off-diagonal matrix unit and interchanging rows gives the remaining units. Every invertible map preserves the alternating form. Write $M$ for their direct sum, with identities elsewhere, and $B=MA$.
 
-For $D$, use perfect matchings on eight labelled ports. Again let $l(V)$ count modulo two the Hamilton decompositions with all four links of $V$ together. We have $l(N)=1$. The same path removal as in Lemma~\ref{ports} puts the vector $l$ in the binary row span of the matrix $K(U,V)$ indicating that the union of the two matchings is one cycle. With eight labels, testing connectivity is essential.
-
-Fix $V$ with $l(V)=1$. For each link $i$ let $s_i$ be the parity of decompositions with that link alone opposite the other three. For a split $ij|kh$ let $t_{ij|kh}$ be the parity with $i,j$ together opposite $k,h$. Counting decompositions putting $i,j$ together, then those putting $k,h$ together, gives
+Sum $F_A(Bz)$ over $z\in\F^n$. Zero entries remove all vectors of $L$ outside the partitions. The sum extracts the coefficient of $z_1\cdots z_n$, since the degree is at most $n$ and any monomial missing a variable sums to zero. Let $J$ interchange the two coordinates of each plane. Expanding by the choice of coordinate in each local product gives the coefficient
 \[
- t_{ij|kh}=1+s_k+s_h=1+s_i+s_j .
+ \sum_I \det B_I\,\det A_{JI},
 \]
-Thus the number of ones among the $s_i$ is even. Each one supplies a spanning path on $D$ joining the corresponding ports. Each $t_{ij|kh}=1$ supplies a spanning pair of paths on the four ports of $i,j$, with one of the two cross-pairings between these links, by deleting $i,j$ from their Hamilton cycle. The same holds separately for $k,h$.
+where $I$ selects one row per plane. Here the square-free top coefficient of a product of $n$ linear forms is their determinant in characteristic two.
 
-\begin{proposition}
-The run counts $3,3,4$ with ten central vertices imply another Hamilton cycle.
-\end{proposition}
+For $Z=A$ or $B$, its column space equals its alternating orthogonal complement. Consequently for \emph{any} $n$-set $I$ of rows,
+\[
+ \det Z_I=\det Z_{J(I^c)}.
+\]
+Singularity on the left means a nonzero column-space vector supported in $I^c$. On the right it means a row dependence supported in $J(I^c)$, equivalently a nonzero vector in the alternating orthogonal complement supported in $I^c$. The two determinants are binary. Hence the involution $I\mapsto J(I^c)$ pairs equal terms in the sum over all $n$-sets, fixing exactly the choices of one row per plane. By Cauchy--Binet our coefficient is therefore $\det(B^\top JA)$.
+
+The subspace of $L$ vanishing at the marks has dimension at least $n-2r>0$. It is fixed by $M$, so $L\cap ML$ is nonzero. Orthogonality now makes the last determinant zero.
+\end{proof}
+
+\subsection{Switches and contact rows}\label{switch}
+Orient each circuit of $P$. At $i$ let $t_i$ pair each incoming edge with the outgoing edge of the other colour. A \emph{slot} $U$ at $i$ denotes a fixed linear map on the local plane. For the partition under consideration write
+\[
+ U p_i=s(U)t_i+\nu(U)p_i .
+\]
+Thus $(0,0)$ kills the term, $(0,1)$ leaves the pairing unchanged, and $(1,0),(1,1)$ switch colours, preserving or reversing direction respectively. The functions $s,\nu$ depend on $P$.
+
+Think of the $c$ circuits as vertices of a bipartite graph. Each vertex $i$ of $G$ is a contact between two circuits, one in each part. Let $h_i$ be their binary incidence row with one common coordinate omitted. This identifies the even-weight space with $\F^{c-1}$. Put $h(U)=s(U)h_i$ and denote by $D$ the determinant on $c-1$ such rows. Before coordinate deletion, summing over either part recovers $s(U)$.
+
+We use alternating forms on formal slots. Each map at a vertex in use below has its own generator. Extend the functions $s,\nu,h$ linearly. A wedge product sums over allocations of the arguments to its factors, in the inherited order within each factor. No signs occur over $\F$. In particular,
+\[
+ (s\wedge\lambda)(U,V)=s(U)\lambda(V)+s(V)\lambda(U).
+\]
+
+\subsection{A first consequence}
+At one mark, one trail is possible only for $c=2$, and then exactly when $s=1$. A fixed map cycling the three nonzero vectors has $s=1$ for every $P$. Hence for $n>2$ the number of Hamilton decompositions is even. This is the total parity in Thomason's theorem \cite{thomason}. We recover its prescribed-edge version in Section~\ref{comp}.
+
+\subsection{Relation with earlier methods}
+The space $L$ is the graphic isotropic system of Bouchet \cite{bouchet}. The relation between circuit counts and binary nullity goes back to Cohn and Lempel \cite{cl}. See Traldi \cite{traldi} for the undirected setting, and Cohen \cite{cohen} for characteristic-two counts of edge partitions. We gave the determinant argument explicitly to fix the treatment of parallel edges and the sum over unordered partitions.
+
+At the smallest possible number of changes the only issue is whether the contacts form a tree. One additional change brings in the orientation coordinate $\nu$, as in the first version \cite{vone}. Prescribing the status of a second edge requires keeping Hamilton decompositions in the sum even when $q=4$. The next section explains what replaces the tree test when two or three additional changes are available.
+\newpage
+
+\section{Recording cyclic order}\label{table}
+For $c=2$ or $3$, one factor is a tour $J_0$. Choose either if both are tours. Cut each oriented circuit at a fixed place to get a linear order of its vertices. For distinct $i,j$ on the same circuit opposite $J_0$, put $\kappa_{ij}=1$ if their relative order there agrees with their order on $J_0$, and $0$ otherwise. For different opposite circuits $L_1,L_2$, put $\kappa_{ij}=1$ if the $L_1$ vertex comes first on $J_0$, and $0$ otherwise. These bits are symmetric in $i,j$. Define
+\[
+ \Omega(U_i,U_j)=\nu(U_i)\nu(U_j)+\kappa_{ij}s(U_i)s(U_j)\qquad(i\ne j).
+\]
+We specify its values at repeated locations in Section~\ref{repeat}.
+
+\begin{lemma}\label{forms}
+For $1\le r\le4$ distinct marked vertices, the one-trail indicator at $P$ equals the form $T_r$ in the following table evaluated on their slots.
+\begin{center}
+\begin{tabular}{cll}
+\toprule
+Slots & $T_r$ & Applicable circuit counts\\
+\midrule
+$r<c-1$ & $0$ & any\\
+$r=c-1$ & $D$ & $2\le c\le5$\\
+$r=c$ & $D\wedge\nu$ & $2\le c\le4$\\
+$r=c+1$ & $D\wedge\Omega$ & $c=2,3$\\
+$r=c+2$ & $D\wedge\nu\wedge\Omega$ & $c=2$\\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{lemma}
 \begin{proof}
-Here is the enumeration in \texttt{Ten.cpp}. List the ten unordered symbol pairs around the central circuit with totals $6,6,8$ for $A,B,D$. Reject adjacent connectors of the same three-run leaf. Keep the lexicographic minimum under rotations, reflection and exchange of $A,B$. For each list consider all $15^2$ choices of forbidden perfect matchings on $A,B$, in parallel as bits. This suffices since any set of disjoint exceptions extends to a perfect matching.
+By multilinearity expand each local choice as a preserving switch with coefficient $s$ or no change with coefficient $\nu$. A preserving switch transposes two successors on the directed edges and changes the number of circuits by one in either direction. A single trail therefore needs at least $c-1$ switches, of parity $c-1$.
 
-Given one or two proposed paths through $D$, represent them by edges between their central attachments. Try one allowed spanning path each for $A$ and $B$, then complete by green edges to a single central cycle as in Proposition~\ref{finite}. A loop cannot work. Any success rules out the proposed paths, since $A,B$ would each be visited just once. Thus for each $V$ the following tests are necessary if $l(V)=1$:
+With exactly $c-1$ switches their contacts must connect the circuits, hence form a tree. Conversely every switch of a tree merges two current circuits. The reduced incidence determinant tests this condition, by leaf elimination for a tree and dependence for a cycle. This proves the first three lines, since $r=c$ requires one unchanged slot.
+
+For $r=c+1$ the terms with two unchanged slots give the $\nu_i\nu_j$ part of $D\wedge\Omega$. Consider all slots switched. At $c=2$ there are three contacts. Alternating between the two circuits follows the product of their successor permutations on these three marks. The product is a three-cycle exactly when the cyclic orders agree. Equivalently, the permutation between linear orders is even, so the sum of the three agreement bits is one.
+
+At $c=3$ missing an opposite circuit gives zero on both sides. For a $3+1$ distribution, first absorb the circuit with a single contact into $J_0$. This preserves the order of the other three. The tree determinant leaves just the three pairs on the more frequent circuit for the order comparison.
+
+For $2+2$, switching at both $L_1$ contacts leaves two circuits, one containing each intervening arc of $J_0$. The two $L_2$ contacts must be on different arcs. This is alternation of the two types. The determinant leaves the four cross-type pairs, and their $\kappa$ sum is odd exactly for alternation. Indeed the words $1122,1212,1221,2112,2121,2211$ have respectively $4,3,2,2,1,0$ ordered pairs of type $1$ before type $2$.
+
+Finally $c=2,r=4$ requires one or three unchanged slots. In $D\wedge\nu\wedge\Omega$ each term for one unchanged slot occurs once by the three-switch rule. Each term for three unchanged slots occurs three times, hence once modulo two.
+\end{proof}
+
+\section{Comparisons at repeated vertices}\label{repeat}
+\subsection{Two maps at a vertex}\label{comp}
+At every vertex fix a map $H_i$ of order three cycling the nonzero vectors. Write $\eta_i=\nu(H_i)$, so $s(H_i)=1$. To compare two incident edges at $i$, let $d_i$ be the pairing joining them and use
+\[
+ A_i z=d_i\langle d_i,z\rangle .
+\]
+Then $x_i=s(A_i)$ indicates different colours. In particular $A_ip_i=0$ when $x_i=0$. Write $\nu(A_i)=x_i\eta_i+\delta_i$, where $\delta_i=0$ if $x_i=0$.
+
+Given distinct edges $e,f$, take a chain from $e$ to $f$ comparing consecutive edges at their common vertices. A shortest connecting path between their endpoint sets, with $e,f$ appended at the ends, suffices. A shared endpoint gives one comparison. For $b\in\{0,1\}$ and any vertex $v$, set
+\[
+ R=bH_v+\sum_i A_i .
+\]
+Thus $s(R)=b+\sum_i x_i$ indicates equal colours for $b=1$ and different colours for $b=0$. Applying the one-slot identity linearly shows that each relation holds in evenly many Hamilton decompositions for $n>2$. This proves the prescribed-edge parity used below. It also proves Theorem~\ref{two} for $q=1$, by taking the relation in $P_0$ and using the cycle through $e$ in another decomposition.
+
+\subsection{Collapsing a pair}
+Use at most one comparison map per vertex in any calculation. Extend $\Omega$ alternately and bilinearly on the formal generators $H_i,A_i$ by the additional rule
+\[
+ B_i=H_i^{-1}A_i,\qquad \Omega(H_i,A_i)=\nu(B_i)=\eta_i\delta_i+x_i+\delta_i .
+\]
+Here $B_i$ is a composition of fixed maps, with $s(B_i)=\delta_i$. To check both bits, take $p_i=d_i,H_id_i,H_i^2d_i$ in turn. The values $B_ip_i$ are respectively $0,H_ip_i,p_i$, and $(x_i,\delta_i)$ are $(0,0),(1,1),(1,0)$. In particular $A_i$ gives zero in every form when $x_i=0$, even against $H_i$.
+
+\begin{lemma}\label{repeatlemma}
+For $1\le r\le4$ and $2r<n$, the sum of $T_r$ over partitions is zero for any fixed linear combinations of the generators, including repeated locations.
+\end{lemma}
+\begin{proof}
+Expand in generators. Equal arguments vanish by alternation, so three at one vertex also give zero. For distinct vertices use Lemmas~\ref{trans} and~\ref{forms}. We show partition by partition that a pair $H_i,A_i$ collapses to $B_i$, reducing $r$ by one. For the calculation only, replace $A_i$ beside $H_i$ by $E_i=A_i+x_iH_i$. Then
+\[
+ h(E_i)=0,\quad \nu(E_i)=\delta_i,\quad
+ \Omega(E_i,U_j)=\delta_i\nu(U_j)\ (j\ne i),\quad
+ \Omega(H_i,E_i)=\nu(B_i).
+\]
+For $r\le c-1$ both sides vanish. In $D\wedge\nu$ only $E_i$ can take the $\nu$ position, giving the determinant with $h(B_i)=\delta_i h_i$. In $D\wedge\Omega$ the argument $E_i$ must enter $\Omega$. Pairing it with $H_i$ gives the term with $\nu(B_i)$, and pairing it with any other argument gives the corresponding term with $h(B_i)$ in $D$. This is $D\wedge\nu$ on the shortened list.
+
+It remains to check $c=2,r=4$, when $D=s$. Write $U,V$ for the other arguments. Expansion of $s\wedge\nu\wedge\Omega$ on $H_i,E_i,U,V$ gives
+\[
+ \delta_i\Omega(U,V)+s(U)\Omega(B_i,V)+s(V)\Omega(B_i,U).
+\]
+Indeed the two terms $\delta_i\nu(U)\nu(V)$ cancel, and the coefficient paired with $s(U)$ is
+$\delta_i\Omega(H_i,V)+(\eta_i\delta_i+\nu(B_i))\nu(V)=\Omega(B_i,V)$,
+with the analogous expression for $s(V)$. Thus we get $s\wedge\Omega$ on the shortened list. This calculation also allows $U,V$ at a common vertex $j\ne i$. Collapsing that pair next gives $\delta_i\nu(B_j)+\delta_j\nu(B_i)$ for $c=2$ and $\delta_i\delta_j\det(h_i,h_j)$ for $c=3$. All shortened maps are fixed independently of $P$. Apply Lemma~\ref{trans} at the remaining distinct vertices.
+\end{proof}
+
+\section{Proof of the two-edge theorem}\label{end}
+For an edge $g=uv$ put $Q_g=H_u+H_v$. Its ordinary row $h(Q_g)$ is the sum of two circuit units of the colour opposite to $g$, possibly zero. In particular $s(Q_g)=0$. Set $b=[f\in C]$. Call a partition \emph{correct} if $e,f$ have the same colour for $b=1$ and different colours for $b=0$.
+
+Suppose $C$ is the only tour satisfying the two requirements. Then in a correct partition other than $P_0$, the factor through $e$ must have at least two circuits. Indeed a tour in that factor would satisfy the requirements, and its complement would be forced. In particular, for $q\ge2$ there is no correct Hamilton decomposition.
+
+Section~\ref{comp} settled $q=1$. Suppose $q=2$ and a marked red edge joins the two green circuits. Call this edge $e$, interchanging the marks only when both are red. Take $R$ as in Section~\ref{comp}. The sum of $T_2(Q_e,R)$ is zero by Lemma~\ref{repeatlemma}. At $c=2$ the value is $\nu(Q_e)s(R)=0$. At $c=3$ the determinant is zero if $e$ lies in the two-circuit factor, since $h(Q_e)=0$. Otherwise it equals $s(R)$ if $e$ crosses the other two circuits and zero if it does not. Only $P_0$ contributes, with value one, a contradiction.
+
+\subsection{The endpoint identity}\label{endpoint}
+For the remaining cases choose a list $L$ of $q-2$ fixed arguments.
+\begin{center}
+\begin{tabular}{cll}
+\toprule
+$q$ & $L$ & Positions in the original colouring\\
+\midrule
+2 & empty & $e,f$ internal to different green vertex sets\\
+3 & $Q_e$ & $e$ crosses, $f$ meets the third circuit\\
+4 & $Q_e,Q_f$ & both red, meeting four circuits\\
+\bottomrule
+\end{tabular}
+\end{center}
+At $q=3$ some marked red edge must cross. Make it $e$ as before. Follow $C$ from $e$ to $f$. For red $f$ at $q=3$, choose the direction reaching it at an endpoint on the third circuit. For green $f$ stop at the first endpoint of $f$ reached after traversing $e$, and append $f$. Write the chain as $e_0=e,e_1,\ldots,e_l=f$ on successive vertices $v_0,\ldots,v_{l+1}$. This gives $l\ge2$ with red interior edges. The comparison sites $v_1,\ldots,v_l$ are distinct, though $v_{l+1}=v_0$ is allowed.
+
+Use subscripts $i$ for these sites and compare $e_{i-1},e_i$ by $A_i$. Put $B(U,V)=T_q(L,U,V)$. By $n>2q$ and Lemma~\ref{repeatlemma}, the sum over partitions of
+\begin{equation}\label{test}
+ W=bB(H_1,H_l)+\sum_i B(A_i,H_1+bH_l)+\sum_{i<j} B(A_i,A_j)
+\end{equation}
+is zero. We evaluate it one partition at a time.
+
+\newpage
+\begin{lemma}\label{select}
+Suppose $B=s\wedge\lambda$. Put $u_i=\lambda(H_i)$, $a_i=\lambda(A_i)$ and $x=\sum_i x_i$. Then
+\begin{equation}\label{factor}
+ W=(b+x)\bigl(u_1+b u_l+\textstyle\sum_i a_i\bigr).
+\end{equation}
+For a correct partition this equals
+\begin{equation}\label{delta}
+ \sum_{\substack{1\le t<l\\ e_t\text{ has the colour of }e}}
+ (u_t+u_{t+1}) +\sum_{i=1}^l \lambda(E_i),\qquad E_i=A_i+x_iH_i .
+\end{equation}
+\end{lemma}
+\begin{proof}
+If $x_i=0$ then $B(H_1,A_i)=0$, so $a_i=0$. Thus $x_i a_i=a_i$. The last sum in \eqref{test} equals $x\sum_i a_i+\sum_i x_i a_i$. The middle sum is $x(u_1+b u_l)+(1+b)\sum_i a_i$. Adding $b(u_1+u_l)$ gives \eqref{factor}. In particular every incorrect partition contributes zero.
+
+For a correct partition put $y_t=1+\sum_{i\le t}x_i$, indicating the colour of $e$ at position $t$. Then $y_0=1$, $y_l=b$ and $y_{i-1}+y_i=x_i$. Hence
+\[
+ \sum_{t=1}^{l-1}y_t(u_t+u_{t+1})=u_1+b u_l+\sum_i x_i u_i .
+\]
+Substituting $a_i=x_i u_i+\lambda(E_i)$ proves \eqref{delta}.
+\end{proof}
+
+\subsection{Which partitions contribute?}
+For $c>q+1$ there are too few switches. At $c=q+1,q$ the rows of the determinant $T_q$ are $h$ and $(h,\nu)$ respectively. Dependent fixed rows give $B=0$. Otherwise quotient by their span. On the resulting plane $s$ is well defined and nonzero, since it vanishes on the fixed rows and is one on each $H_i$. Complete $s$ to a dual basis by $\lambda$. Then $B=s\wedge\lambda$.
+
+In a correct partition other than $P_0$ the factor opposite $e$ has at most $c-2$ circuits. Its within-factor differences span a space of dimension at most $c-3$. It contains the ordinary projections of the fixed rows and of all $Q_{e_t}$ selected in \eqref{delta}. At $c=q+1$ its dimension is at most $q-2$. At $c=q$ add the entire $\nu$ line, giving dimension at most $(q-3)+1=q-2$ (here $q\ge3$). The $q-2$ independent fixed rows therefore span the space in question. This kills every selected difference in the quotient and also every $E_i$, whose ordinary projection is zero. Thus \eqref{delta} vanishes.
+
+At $q=3,c=2$ we have $T_3=s\wedge\Omega$, so take $\lambda=\Omega(Q_e,\cdot)$. At $q=4,c=2,3$ we have $T_4=s\wedge r\wedge\Omega$. For $c=2$ take $r=\nu$, and for $c=3$ take $r$ to be the ordinary $L_1$ coordinate, omitting $J_0$. Since $s$ vanishes on both fixed rows, take
+\[
+ \lambda(U)=\Omega(Q_e,Q_f)r(U)
+        +r(Q_e)\Omega(Q_f,U)+r(Q_f)\Omega(Q_e,U).
+\]
+Again \eqref{factor} disposes of incorrect partitions. Correctness is possible here only for $q=4,c=3$, with both marks in the two-circuit factor. The opposite factor consists just of $J_0$. Hence $r(Q_e)=r(Q_f)=0$, so $\lambda$ is a multiple of $r$. It vanishes on the errors and on every selected difference.
+
+Finally, at $P_0$ the interior edges are red, $x_1=\cdots=x_{l-1}=0$ and $x_l=1+b$. All errors vanish in the ordinary rows. Thus \eqref{delta} telescopes to $B(H_1,H_l)$. Omit the red coordinate. The two displayed contacts give distinct green unit rows. For $q=3$ the row $Q_e$ supplies the other endpoint of $e$ by addition, and for $q=4$ the two fixed rows supply the other endpoints of both marks. We have each green unit once, so $W=1$. This contradicts the zero sum and completes the proof of Theorem~\ref{two}.\hfill$\square$
+\newpage
+\section{Counting tours through a crossing edge}\label{count}
+\begin{theorem}\label{many}
+Suppose $n>4$ and $C$ has two green circuits. If $e=uv\in C$ joins them, at least four tours contain $e$. If $G$ also admits a Hamilton decomposition, at least six contain $e$. Six is sharp for labelled multigraphs.
+\end{theorem}
+\begin{proof}
+Among tours containing $e$, let $\A$ consist of those whose complements have two circuits separating $u,v$. Let $\D$ consist of those with Hamiltonian complements. Taking the factor through $e$ identifies $\D$ with the Hamilton decompositions. Split $\D$ into $\D_0,\D_1$ by the value of $\epsilon=\nu(Q_e)$. Reversing either circuit toggles both endpoint bits, leaving $\epsilon$ unchanged. Replacing $H_u$ by its inverse toggles every $\epsilon$, since $H_u+H_u^{-1}$ is the identity.
+
+For $j=0,1$ put $\mathcal F_j=\A\cup\D_j$. We claim two evenness properties of each family. Every edge occurs evenly often, and at any vertex each pairing within colours occurs evenly often in the corresponding partitions.
+
+Indeed take $T_2(Q_e,R)$ with $R$ any linear combination as in Lemma~\ref{repeatlemma}. For $c=3$ its value is $s(R)$ on $\A$ and zero otherwise, by the two-row calculation in Section~\ref{end}. For $c=2$ it is $\epsilon s(R)$. For larger $c$ it vanishes. Thus we sum $s(R)$ over $\mathcal F_1$, or over $\mathcal F_0$ by toggling $H_u$. For an edge $g\ne e$ take the comparison sum of Section~\ref{comp} with $b=1$ to test equality of the colours of $g,e$. For $g=e$ take a single $H$ slot. For a desired local pairing $d_i$, take $R=H_i+A_i$ comparing one of its pairs, so $s(R)=[p_i=d_i]$. The tests work for either choice of $H_u$, including at $u$ itself.
+
+Both families contain $C$ and have even size by counting $e$. Neither can have size two, since edge parity would make two distinct tours identical. Thus both sizes are at least four. The same reasoning with prescribed-edge parity gives $|\D|\ge4$ when $\D$ is nonempty. Adding gives
+\[
+ 2|\A|+|\D|\ge8,\qquad
+ |\A|+|\D|\ge 4+\tfrac12|\D|.
+\]
+
+For sharpness take $C=123451$, a green digon on $1,3$ and a green triangle on $2,4,5$. Mark the red $12$. Starting with that edge, the only possible vertex orders are $123451$ and $125431$. Indeed $3$ has no edge to $5$, and after $12$ a move to $4$ would leave $3,5$ consecutive. The first order has two choices of $45$ and the second has two choices each of $45$ and $13$. The second leaves a complementary tour $231542$.
+\end{proof}
+
+\subsection{An oriented identity}
+Suppose now $n>6$ and $\D$ is empty. For a tour through $e$ temporarily call that tour red and its complement green. In addition to $\A$ use the following classes.
 \begin{itemize}
-\item There is an even-weight choice of the four bits $s_i$ such that each required single path fails to complete.
-\item For the same choice, on each side of every required split, at least one cross-pairing fails to complete.
+\setlength\itemsep{1pt}
+\item In $\B$ the complement has two circuits with $u,v$ together. Put $w=\eta_u+\eta_v$.
+\item In $\R$ the complement has three circuits with $u,v$ apart. Put $w=1$.
 \end{itemize}
-The program relaxes the second test when all four bits are one. It spans the 105 rows of $K$ by starting at zero and adjoining the translate of the current span by each new independent row. This gives 255 nonzero vectors. At least one such vector must pass the tests at every position of its support, for one common choice of forbidden matchings.
+For $J\in\B\cup\R$ let $Y_J$ be the unique green circuit missing $u,v$. The weight $w_J$ is independent of orientations. For $J\in\A$ orient the tour from $u$ to $v$ along $e$ and orient the two green circuits so that $\eta_u=\eta_v=0$. This is possible uniquely, since reversing either green circuit toggles exactly its own endpoint bit. Let $\tau_i(g)$ indicate arrival at $i$ along $g$, and set
+\[
+ \psi_i(g)=\tau_i(g)+[g\in J]\eta_i .
+\]
 
-Of 34,642 lists, only 47 survive. In each, $D$ has three connectors. Hence the four original excursions through $D$ form a single path between its two other central attachments, passing through the three connectors. Indeed the connectors have degree two in these excursions and a separate cycle would contradict connectedness of $C$. Keep this path and complete with one allowed pair each for $A,B$ and green edges as above. The order of the three connectors on the path is immaterial since they already have degree two. For every one of the 47 lists the program finds a completion for every forbidden matching pair. This proves the proposition.
-\end{proof}
-
-Consequently the central circuit has at least eleven vertices, completing the proof of Theorem~\ref{main}.
-
-\subsection{Path covers for arbitrary run counts}
-\begin{proposition}
-Suppose a leaf has $k\ge3$ runs and $C$ is unique. Except for a set of pairwise disjoint pairs of labels, each port pair is among the endpoints of a spanning cover of the leaf by at most $k-2$ paths. The two specified labels belong to different paths if there is more than one path. Singletons are allowed and account for two ports.
+\begin{proposition}\label{orient}
+For every incidence of $g$ at $i$ and each $b=0,1$ we have in $\F$
+\begin{equation}\label{oriented}
+ \sum_{\substack{J\in\A\\ [g\in J]=b}}\psi_i(g)=
+ \sum_{\substack{J\in\B\cup\R\\ [g\in J]=b}} w_J[i\in Y_J] .
+\end{equation}
 \end{proposition}
 \begin{proof}
-Define $l$ for $2k$ ports as before and call a pair absent if no matching containing it has $l=1$. Suppose $ab,ac$ are absent. For any matching $V$, free the links meeting $a,b,c$ and fix the others. Four or six labels remain. The restriction of $l$ to these matchings is in the row span of the corresponding connectivity matrix. Indeed an internal matching together with the fixed links either contains a closed circuit, giving zero, or induces a matching on the remaining labels by following paths. With four labels the three values sum to zero, so the two forced zeros give the third. With six labels the basis in Lemma~\ref{ports} gives the same conclusion after renaming $a,b,c$ as $1,2,3$. This contradicts $l(N)=1$.
+For $g=e$ both sums vanish by parity and the definition of $Y_J$. Otherwise delete $g$, which cannot disconnect an even graph. Take a shortest path from $\{u,v\}$ to $i$ in the remaining graph, prepend $e$ towards its start and append $g$. The comparison sites are distinct and a zero-length path gives one site. If necessary reverse all three orientations for each $J\in\A$ so that $e$ points along the chain. This toggles $\psi$ without changing the sum, by edge and size parity in $\A$.
 
-For a nonabsent pair take $V$ with $l(V)=1$ and denote its specified link by $i$. Suppose in every Hamilton decomposition of the closure the factor containing $i$ has either all links or all but one. For any $r\ne i$ choose $j$ different from $i,r$. The counts with $i,j$ together and with $r,j$ together are both even. Their difference modulo two counts exactly the decompositions leaving $r$ alone, so these too are even in number. But now the count with $i,j$ together has parity $l(V)=1$. Thus there is a factor through $i$ containing at most $k-2$ links. Delete its links to obtain the asserted paths.
+Apply \eqref{test} with three slots, fixed argument $Q_e$ and last edge $g$. Neither the algebra of Lemma~\ref{select} nor the dimension argument for a disconnected factor through $e$ requires red interior edges. Thus only correct partitions with a tour through $e$ remain. At $c=4$ the ordinary fixed row vanishes unless $J\in\R$. For $J\in\R$ the quotient coordinate $\lambda(H_j)$ is $[v_j\in Y_J]$, since $Q_e$ identifies the two endpoint units. At $c=3$ for $J\in\B$ the fixed row has only its last coordinate $w_J$, giving $\lambda(H_j)=w_J[v_j\in Y_J]$. In both cases $\lambda(E_j)=0$. Every green edge has equal values at its ends, so \eqref{delta} telescopes from zero at the first site to $w_J[i\in Y_J]$.
+
+For $J\in\A$ the fixed row joins the green units and has last coordinate zero. Thus $B=s\wedge\nu$. By \eqref{factor}, $W=\eta_1+b\eta_l+\sum_j\nu(A_j)$. At a comparison site,
+\[
+ \nu(A_j)=1+\tau_{v_j}(e_{j-1})+\tau_{v_j}(e_j).
+\]
+For equal colours the arrivals differ. For different colours equal arrivals indicate a reversing switch. Each interior edge contributes one arrival, and $e$ enters the first site. Hence the sum of the $\nu(A_j)$ is $\tau_i(g)$. Since $\eta_1=0$, we obtain $\psi_i(g)$. Now sum over partitions.
 \end{proof}
 
-\paragraph{Provenance.} The research and exposition were primarily generated by AI. The checks described here are computational or model-based. No human verification, complete formal proof certification or peer review is claimed.
+\begin{corollary}\label{four}
+If $n>6$ and exactly four tours contain the crossing edge of Theorem~\ref{many}, the edges whose membership varies among them form a disconnected graph after removing isolated vertices.
+\end{corollary}
+\begin{proof}
+All four tours are in $\A$, so the right side of \eqref{oriented} is zero. We show that at any vertex every actual red pair occurs evenly often. Pairing parity gives either one uncoloured pairing four times, settled by edge parity, or two pairings twice each. In the second case edge parity forces both groups of two to agree internally on colours or both to disagree. In the disagreement case rename the incident edges $a,b,c,d$ so the green pairs are
+\[
+ ab,\quad cd,\quad ac,\quad bd .
+\]
+By \eqref{oriented} each edge has the same arrival bit in its two green occurrences. Thus $a,d$ have one bit and $b,c$ the other. When $d$ is red its $\psi$ bit is the complement of the green arrival bit of its partner under $H_ip_i$, by the definition of a preserving switch. The two pairings when $d$ is red are $ab|cd$ and $ac|bd$. The two possible cyclic maps give partners $b,a$ or $a,c$ respectively. In either case their bits differ, contradicting \eqref{oriented} for red $d$.
 
-The \href{https://github.com/macklpgr/quartic-second-cycles/tree/v1}{versioned supplement} contains the code, auxiliary Lean proofs and reproduction instructions.
+Every variable edge occurs twice and defines a split of the tours into two pairs. Evenness of actual red pairs makes this split constant at a vertex and hence on a component. A single component would make two tours identical on every edge.
+\end{proof}
+
+\newpage
+\section{Paths, intervals and straight vertices}\label{intervals}
+\subsection{The possible terminal exception}
+For a graph with terminals $s,t$ of degree three and degree four elsewhere, add a labelled edge $e=st$. Spanning $s$--$t$ paths correspond exactly to tours through $e$. If deleting a spanning path leaves three circuits and $n>6$, uniqueness of the path forces both terminals onto the middle circuit $X$ of an adjacency path $A$--$X$--$B$ by Corollary~\ref{edge}. There is no edge between $A$ and $B$. This argument permits an existing $st$ edge. It gives no example of a genuine exception.
+
+Here are two further restrictions. In the first, the same operation applies to the four-circuit star.
+\begin{proposition}\label{paths}
+Suppose $C$ is the only tour through $e$, and either
+\begin{itemize}
+\setlength\itemsep{1pt}
+\item $q=3$, $n>6$, with $e$ internal to $X$ as above, or
+\item $q=4$, $n>8$, with centre $X$, leaves $A,B,D$ and $e$ joining $X$ to $D$.
+\end{itemize}
+Choose $a\in A$, $b\in B$ and any incident green edges $aa',bb'$. There is a spanning $a$--$b$ path using $e$ and avoiding $aa',bb'$.
+\end{proposition}
+\begin{proof}
+Replace the two green edges by labelled links $ab,a'b'$, merging the two circuits. The marks $e,a'b'$ now meet every green circuit. Theorem~\ref{two} gives a changed tour through $e$ avoiding $a'b'$. It must use $ab$, for otherwise it was already available in $G$. Delete $ab$.
+\end{proof}
+
+In the three-circuit case assume the graph before adding $e$ is simple. Suppose the red run of $X$ containing $e$ lies between a vertex of $A$ and one of $B$, and its vertices form a green interval of $X$ leaving at least two vertices there. Delete the run, closing the red and green gaps by labelled edges $u,v$ respectively. The three green lengths are at least $3,3,2$ so the new order exceeds six. Retain $u$ and forbid $v$ by Theorem~\ref{two}. Expanding $u$ through the run restores $e$ on a changed tour, a contradiction. Thus the exceptional run cannot have this form.
+
+\subsection{A local obstruction at arbitrary circuit count}
+\begin{proposition}\label{interval}
+In a simple graph let $U$ be a proper interval of $C$ consisting of zero, one or two whole green circuits and one proper interval of a further green circuit $X$. Require that each whole circuit contain an end of the red path on $U$. The interval in $X$ must have at least two vertices, or at least three if there is no whole circuit. Then a second tour exists, agreeing with $C$ outside the red path on $U$.
+\end{proposition}
+\begin{proof}
+Keep the red path, the whole green circuits and the green path in $X$. Close the red and green paths by distinct labelled edges $e,f$, allowing parallel edges. With $k$ whole circuits this gives a loopless quartic graph on more than $2(k+1)$ vertices, since the whole circuits have length at least three. The marks cover the $k+1$ green circuits. Retain $e$ and forbid $f$ by Theorem~\ref{two}. Deleting $e$ gives a changed spanning path on $U$ that can replace the original one.
+\end{proof}
+
+In a star call a central vertex whose two red neighbours lie in a leaf $A$ a \emph{connector} of $A$. If $A$ has $k\ge3$ runs, uniqueness forbids $k-1$ consecutive connectors of $A$ on $X$. Indeed each connector is a singleton gap between runs of $A$. Together the $k-1$ gaps and $A$ form a red interval, obtained by omitting the last gap. Its ends lie in $A$, so Proposition~\ref{interval} applies, even when the added green edge completes a digon.
+
+\subsection{Keeping two consecutive edges}
+A changed tour is \emph{straight} at a vertex if it retains both incident red edges. Theorem~\ref{two} gives such a tour at some vertex if $q\le2$ in a simple graph, by using a consecutive pair containing a crossing when necessary. It also works for $q=3$ whenever three consecutive vertices meet all three circuits.
+
+\begin{lemma}\label{triple}
+In a simple quartic graph take consecutive red vertices $x,y,z$. Suppose every green circuit missing this triple is even, and any green circuit meeting the triple just at $y$ is odd. Then some changed tour is straight at $y$.
+\end{lemma}
+\begin{proof}
+Choose green edges missing $y$ that cover every vertex outside the triple exactly once, allowing several edges at $x,z$. Match each untouched circuit alternately. In a circuit meeting the triple, match each remaining even segment internally. An odd segment has a bounding vertex in $\{x,z\}$, since a segment bounded twice by $y$ has even order by hypothesis. Use the edge to that bounding vertex and match the rest internally.
+
+In the union of $C$ with these edges consider all spanning paths beginning $x,y,z$. Each tip has degree three. For every tip edge other than the last path edge or an edge to $x$, rotate the path by joining the tip to its neighbour and reversing the suffix after that neighbour. No tip edge to $y$ is possible since $y$ has degree two and both its edges are in the prefix. Thus rotations preserve the prefix and are reversible. In the rotation graph a path has degree $2$ minus the indicator that its tip sees $x$. By the handshaking lemma an even number close to tours, in bijection with tours containing $xy,yz$. One is $C$. This is the path rotation argument of Thomason \cite{thomason} with a fixed prefix.
+\end{proof}
+
+Consequently for $q=3$ the only classes left by these tests have no triple meeting all three circuits and either all circuits odd or exactly two odd with no red edge between them. Indeed with one odd circuit centre the triple there. With two adjacent odd circuits centre it at an end of a red edge joining them. If all circuits are even, take a triple at the end of a run of length at least two. If no such run exists and no triple meets all three circuits, the word must alternate between just two labels, impossible. This leaves the general straight-vertex question open.
+
+\subsection{A sufficient three-circuit statement}
+Choose a crossing $e$ between green circuits $R,S$ in a simple graph with $q\ge3$. Delete one edge from each of the other $q-2$ green circuits. Join the resulting paths cyclically with $q-2$ labelled green links to form one circuit $Z$. For a single path put back its deleted edge as the link. The marked links are separated around $Z$ by paths of length at least two, and $R,S$ have length at least three. Links parallel to red edges are allowed.
+
+The tours through $e$ avoiding the links are exactly the original tours through $e$ avoiding all deleted edges, since deleting the forbidden sets gives identical graphs. Thus it would suffice to find a changed tour through $e$ avoiding all these links in every such three-circuit instance. Theorem~\ref{two} does this for one link. A four-circuit star requires only two links in this reduction, but their \emph{simultaneous} avoidance does not follow from separate choices of a tour. We use no unrestricted assertion about forbidden sets or digons.
+
+\newpage
+\section{The four-circuit star}\label{closures}
+\begin{theorem}[Computer-assisted]\label{star}
+If a simple quartic graph has a unique tour $C$ and $q=4$, its circuit adjacency graph is a star. Every leaf has at least three runs, and the central green circuit $X$ has at least twelve vertices.
+\end{theorem}
+
+The star conclusion follows from Corollary~\ref{edge}. The rest of the proof occupies this section and Section~\ref{finite}. It is important that a bound on $|X|$ does not bound the order of the graph. We replace the interior of a leaf by information at the ends of its runs.
+
+\subsection{Closing a leaf}
+Let a leaf have $k$ runs. Its cut consists of $2k$ red edges. Label the incidences inside the leaf as \emph{ports}, distinguishing the two labels of a singleton run. Keep all edges internal to the leaf and close the ports with labelled links forming a perfect matching $M$. This makes a quartic graph. For an unordered split of $M$ into two matchings $U,V$ write $d(U,V)$ for the parity of Hamilton decompositions with precisely $U$ in one factor and $V$ in the other, among the links. A loop gives zero since a leaf has at least three vertices. Set $\ell(M)=d(M,\varnothing)$.
+
+Following the exterior paths of $C$ induces a matching $N$ of the ports. We have $\ell(N)=1$. Indeed the red paths closed by $N$ give a tour with the green circuit as complement. Any other decomposition counted here would change the factor through the links and thus change the original tour on expansion. If $k=1$ or $2$, total or prescribed-edge parity from Section~\ref{comp} gives $\ell(N)=0$. Hence $k\ge3$.
+
+For perfect matchings $P,U$ on the same nonempty labels let $K(P,U)$ indicate that their union is connected, counting both copies of a doubled edge. Set $K(\varnothing,\varnothing)=1$. Fix the division of the ports between $U$ and $V$. Removing the links in each factor gives spanning systems of vertex-disjoint paths, one system for each factor, with endpoint matchings $P,Q$. A singleton joins two ports at one vertex. With no links on one side keep its Hamilton cycle. Therefore
+\begin{equation}\label{closure}
+ d(U,V)=\sum_{P,Q}a(P,Q)K(P,U)K(Q,V).
+\end{equation}
+Here $a$ counts modulo two the internal systems partitioning the leaf edges with those endpoint matchings. The side containing any fixed port distinguishes the two factors. This proves the formula also when a closure creates a loop, since no such system can then close to two tours.
+
+\subsection{Six ports}
+On six labels two perfect matchings give one cycle exactly when they share no pair. Every nonzero sum of rows of $K$ is itself a row. To see this, $K(P,U)=1+|P\cap U|$ in $\F$ because possible intersection sizes are $0,1,3$. For two distinct matchings sharing a pair, take as third matching that pair and the third pairing of the remaining four labels. Every $U$ meets the three matchings in odd total size, counting repetitions. Indeed if it uses the common pair the count is five, and otherwise it is one. For two disjoint matchings take the three diameters of their six-cycle. The three matchings partition a $K_{3,3}$, and $U$ crosses this odd cut oddly often. In either case the three rows sum to zero. Equal rows cancel, proving the assertion by induction.
+
+\begin{lemma}\label{triangle}
+A three-run leaf can be replaced by a green triangle, attaching its six red edges in suitable pairs, while preserving uniqueness, simplicity and all incidences at the centre.
+\end{lemma}
+\begin{proof}
+By \eqref{closure} and $\ell(N)=1$ there is a matching $T$ with $\ell(M)=K(T,M)$ for all $M$. Put one triangle vertex at each pair of $T$, carrying its two ports. The red edges form a tour since $K(T,N)=1$. In particular two boundary edges cannot be parallel, since they would form a digon on that tour.
+
+We lift any tour after replacement. With all six ports active the exterior pairing $M$ satisfies $K(T,M)=1$ and hence $\ell(M)=1$, supplying compatible original paths. With two ports active their pair $p$ joins distinct triangle vertices. Complete $p$ to $M$ with $K(T,M)=1$ by connecting the other two ends of those $T$-pairs to the third pair. The other two links of $M$ occur together evenly often in decompositions. Since $\ell(M)=1$, some decomposition puts $p$ alone on one side. Delete $p$ from that factor to obtain a spanning path.
+
+With four ports active the unused pair $p$ joins the two vertices connected by the single used triangle edge. Take the exterior matching $U$ on the four active ports. Splicing $T$ through $p$ gives exactly the triangle's two paths, so $K(T,U\cup\{p\})=1$. The same parity gives a decomposition putting $p$ alone. Delete $U$ from the other factor, obtaining a spanning pair of paths compatible with the exterior.
+
+Any changed tour differs in a boundary or exterior edge, since all six boundary edges force the entire triangle traversal. This difference survives lifting.
+\end{proof}
+
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small]
+\foreach \x/\l/\r in {0/1/2,2.6/3/4,5.2/5/6}{
+  \draw[line width=.9pt] (\x,0)--++(-.58,-.6) node[below]{$\l$};}
+\foreach \x/\r in {0/2,2.6/4}{
+  \draw[densely dashed] (\x,0)--++(.58,-.6) node[below]{$\r$};}
+\draw[line width=.9pt] (5.2,0)--++(.58,-.6) node[below]{$6$};
+\draw[line width=1.4pt] (0,0)--(2.6,0);
+\draw[densely dashed] (2.6,0)--(5.2,0) (0,0) to[bend left=14] (5.2,0);
+\foreach \x in {0,2.6,5.2} \fill (\x,0) circle (2pt);
+\node[anchor=west] at (6.75,.12) {$T=12|34|56$};
+\node[anchor=west] at (6.75,-.48) {$p=24$};
+\end{tikzpicture}
+
+\small With ports $2,4$ unused, the solid paths pair $1$ with $3$ and $5$ with $6$.
+\end{center}
+
+\subsection{Eight ports and 57 binary parameters}\label{raw}
+We use the matching basis of Cygan, Kratsch and Nederlof \cite{ckn}, with a direct check in the small sizes needed here. On $2j$ ordered labels, start with the sole matching for $j=1$. For each previous matching append the new pair, then list the variant obtained by interchanging the old last label with the first new label. Write $L_1,\ldots,L_r$ for the resulting list, $r=2^{j-1}$, and $\bar i=r+1-i$. For $1\le j\le4$,
+\begin{equation}\label{basis}
+ K(L_i,L_h)=[h=\bar i],\qquad
+ K(P,Q)=\sum_i K(P,L_i)K(L_{\bar i},Q).
+\end{equation}
+The finite check in \texttt{boundary.py} takes the smallest free label, pairs it in turn with every other free label, and recurses. For each ordered pair of matchings it contracts the pairs of the first in the second. Closing a component before the last contraction means disconnection. This tests both equalities on the $1,3,15,105$ matchings respectively. The empty side uses one empty matching.
+
+For a four-run leaf, \eqref{closure} and \eqref{basis} give one variable per pair of basis matchings for each unordered split of the eight ports. The splits of sizes $0+8$, $2+6$ and $4+4$ give respectively
+\[
+ 8+\binom82\,4+\tfrac12\binom84\,4=260
+\]
+variables in total. Concretely use coefficients of $K(U,L_i)K(V,L_j)$ with the appropriate lists on the two sides. For each of the 105 closures impose the seven homogeneous equations
+\[
+ \sum_{U\,\dot\cup\,V=M} d(U,V)=0,\qquad
+ \sum_{\substack{U\,\dot\cup\,V=M\\p,p'\text{ together}}}d(U,V)=0
+ \quad(\{p,p'\}\subset M,\ p\ne p').
+\]
+Each sum is over unordered splits of the links. The equations follow from Section~\ref{comp}, and are trivial for closures with loops. Binary row reduction gives rank $203$, leaving $57$ free variables. This is a space containing all actual closure data. We need no claim that it is minimal or that arbitrary assignments are realisable.
+
+As a check, \texttt{raw.py} starts with all $105\cdot8=840$ split counts. In each port division it imposes every row and column dependency of the respective connectivity matrices on the array of counts. This leaves dimension $260$, then $57$ after the parity equations. For each nonempty even active set it evaluates every active matching against all basis matchings of the inactive set. On the resulting 1,057 entries the two parameter matrices and their horizontal concatenation all have rank $57$. Thus they describe identical spaces.
+
+\section{The finite exclusion}\label{finite}
+Write $m=|X|$ and name the leaves $A,B,D$ in order of increasing run count. Between consecutive leaf runs there is at least one vertex of $X$. The sum of the run counts is at most $m$, so $m\ge9$. To prove Theorem~\ref{star} we suppose $m\le11$.
+
+\subsection{Enumerating the centre}
+At each vertex in green order around $X$ record an unordered pair of symbols from $A,B,D,I$. Leaf symbols indicate the other end of a red edge, and $I$ denotes an edge internal to $X$. A leaf with $k$ runs supplies $2k$ occurrences, labelled separately in order, breaking ties arbitrarily. Fill the remaining positions with $I$. For a single internal edge require distinct nonconsecutive ends by simplicity. For two internal edges allow all lists, including infeasible ones. Reject consecutive connectors of a common three-run leaf by Proposition~\ref{interval}.
+
+Generate pairs in order with these quotas. Keep the least list under rotation, reflection and permutations of leaves having equal counts. With $A<B<D<I$, the first pair of a least list contains $A$ and no later pair is smaller. These are the only additional prefix restrictions. An independent orbit count in \texttt{orbits.py} averages fixed-list counts under this group. For identity position action it counts by remaining quotas and first and previous pair. For other actions it propagates one choice around each position orbit.
+
+\begin{center}
+\begin{tabular}{crrrrr}
+\toprule
+$m$ & Runs & Lists & Joint lists & Joint cases & Unresolved\\
+\midrule
+9  & $3,3,3$ & 2,399 & 0 & 0 & 0\\
+10 & $3,3,3$ & 124,168 & 0 & 0 & 0\\
+10 & $3,3,4$ & 34,642 & 0 & 0 & 0\\
+\midrule
+11 & $3,3,3$ & 3,476,865 & 0 & 0 & 0\\
+11 & $3,3,4$ & 2,221,250 & 0 & 0 & 0\\
+11 & $3,3,5$ & 123,864 & 0 & 0 & 0\\
+11 & $3,4,4$ & 192,704 & 265 & 670 & 0\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The table reports the run of \texttt{centre.cpp}. There are $6{,}014{,}683$ lists at $m=11$. A joint case specifies both a list and an attachment of the triangle replacing $A$. The following tests explain why zero unresolved cases excludes uniqueness.
+
+\subsection{Two three-run leaves}
+Replace $A,B$ successively by triangles using Lemma~\ref{triangle}. Try all $15^2$ choices of their port matchings. A spanning path in a triangle can join any two ports at different vertices. Initially use one such path per triangle. Propose one or two spanning paths collectively covering $D$, specified only by their port pairs. Represent all these paths by edges between their central attachments. Test whether green edges of $X$ complete them to one central cycle, optionally using the internal red edge when there is just one. When there are two internal edges ignore both for this test.
+
+The program precomputes completions by deleting three to five green edges from $X$ and rejoining the paths cyclically in all orders and orientations, fixing the first path and its direction by symmetry. Each success would give a changed tour if the proposed paths exist, since each triangle would use only two ports.
+
+Fix a closure $M$ of $D$ with $k$ links. Write $s_i$ for its split count with link $i$ alone and $t_{ij}$ for the split with $i,j$ on one side and all others opposite. A successful completion with port pair $i$ forces $s_i=0$. Successful completions for \emph{both} cross-pairings between $i,j$ force $t_{ij}=0$, since deleting two links from a tour leaves one of those pairings. This holds also for singleton paths. When $k=3$, $s_i=\ell(M)$ by prescribing the other two links together. For $k=4,5$ prescribe $i,j$ together to obtain
+\[
+ \ell(M)=\sum_{a\notin\{i,j\}}s_a+t_{ij}+
+ \begin{cases}
+ 0 & k=4,\\
+ \displaystyle\sum_{\substack{a<b\\a,b\notin\{i,j\}}} t_{ab} & k=5.
+ \end{cases}
+\]
+A vanishing right side forces a zero coordinate of $\ell$. Compute a row basis of the full $K$ matrix by elimination, of rank $4,8,16$ for $k=3,4,5$. Each forced zero constrains the coefficients of $\ell$ by the corresponding column of this basis. Full rank contradicts $\ell(N)=1$.
+
+For each surviving triangle choice, try every pairing of internal $I$ incidences separately. Use all 25 systems on each triangle. There is one with all six ports, twelve with two ports and twelve with four, as in Lemma~\ref{triangle}. For the latter two counts choose two different triangle vertices and one of two ports at each, active in the two-port case and inactive in the four-port case. Keep all $D$ ports active and try all subsets of the internal edges. For each vertex with $d_i$ active red incidences the green edge bits obey
+\[
+ g_{i-1}+g_i=2-d_i
+\]
+over the integers, with cyclic subscripts. Try both starting bits. At odd $m$ the solution is unique if it exists. At even $m$ the program may take the first solution, since each solution gives a necessary constraint.
+
+Discard exteriors containing a closed component. The others pair the $D$ ports. For every changed triangle system this pairing $U$ forces $\ell(U)=0$, since otherwise its factor through the links expands to a changed tour. The original all-red exterior either has an impossible closed component or gives a pairing $N$ whose column lies in the span of the zero columns, including the earlier constraints. This excludes each remaining choice.
+
+\subsection{Two four-run leaves}
+Here $m=11$, the run counts are $3,4,4$ and there is no internal red edge. Replace $A$ by a triangle. First keep all original paths on $B$, trying every possible pairing of their eight ports. Reject closed components. A central vertex incident twice with $B$ already has degree two, so suppress it in these paths. Pairings inducing the same matching on the remaining $B$ ports have identical effects. Retain one representative.
+
+For each representative the full red exterior of $D$ must be acyclic and give a pairing $N$ with $\ell_D(N)=1$. Vary the triangle system and the nonempty even subset of active $D$ ports. Use the degree rule to find the green edges on $X$, requiring at least one. Each acyclic exterior induces a pairing $U$ on the active ports and forces
+\[
+ d_D(U,V)=0\quad\text{for every matching $V$ of the unused ports}.
+\]
+Otherwise the factor through $U$ could be expanded into a tour using a green central edge. By \eqref{closure} and \eqref{basis} it suffices to test basis choices of $V$. Check whether these linear equations force $\ell_D(N)=0$. Exclude a triangle choice if every representative fails. Repeat with $B,D$ exchanged. Exactly 670 cases survive.
+
+\subsection{The joint test}\label{joint}
+Fix a triangle system, nonempty even active port sets of $B,D$, and green central edges satisfying the degrees. An acyclic exterior pairs the combined active ports by a matching $F$. Choose arbitrary basis matchings $V_B,V_D$ of the respective inactive ports. Write $L_i,H_j$ for the two active bases, with bars reversing the order in each basis. Form the row
+\begin{equation}\label{tensor}
+ Z=\sum_{i,j}K(F,L_i\cup H_j)\,
+ d_B(L_{\bar i},V_B)\,d_D(H_{\bar j},V_D).
+\end{equation}
+Treat the $57^2$ products of free parameters as independent variables. This only enlarges the space in which a solution is sought.
+
+To interpret \eqref{tensor}, fix internal path systems with active pairings $P,Q$ on $B,D$. The complementary systems must close with $V_B,V_D$ to tours in their own leaves. The remaining test is $K(F,P\cup Q)$. With $Q$ fixed, following $F\cup Q$ either closes a component prematurely, giving the zero function of $P$, or induces a matching on the active ports of $B$. Thus \eqref{basis} expands the test in $P$. Apply the same reasoning in $Q$ to each term of this expansion. Summing the internal choices by \eqref{closure} now gives exactly \eqref{tensor}. In particular the calculation allows $F$ to pair ports of the same leaf.
+
+Every exterior using a green edge on $X$ gives $Z=0$ by uniqueness. The all-red exterior gives $Z=1$. Indeed the original red paths and the two complementary green circuits supply one choice. Any other successful active paths change the tour, and the complementary systems are fixed by the active edges when all ports are used. In each of the 670 cases the all-red row lies in the binary span of rows forced to zero. This contradicts the required value one and proves Theorem~\ref{star}.\hfill$\square$
+
+\subsection{A second calculation}
+The residual file records the 265 lists and a bit mask of triangle choices for each. In \texttt{replay.py} we enumerate green edge subsets first, fill each remaining incidence with a port and trace the exterior paths directly. The program uses the 840-count construction of Section~\ref{raw} and takes the first independent matching rows in lexicographic order. In place of index reversal in \eqref{tensor} it multiplies by the inverse of the restricted connectivity matrix. Indeed for a symmetric matrix $K$ and a nonsingular principal block $K_{S,S}$ of full rank,
+\[
+ K=K_{\cdot,S}(K_{S,S})^{-1}K_{S,\cdot},
+\]
+by expressing each column in the chosen columns. All 670 span tests pass again. This checks the joint step independently of the generated coefficient table. The earlier exclusions still rely on the C++ implementation.
+\newpage
+\section{Verification and provenance}\label{scope}
+Version 1 \cite{vone} proved existence for $q\le3$, retention of one edge for $q=2$, and the star obstruction with $|X|\ge11$. This revision gives the two-edge proof and a uniform centre calculation. Only the numerical centre bound needs enumeration. Goedgebeur, Meersman and Zamfirescu \cite[Observation 3.9]{gmz} report a check through order 21. The bound on $|X|$ here permits unbounded order.
+
+Three files use Lean 4.24.0 with Std. \texttt{Endpoint.lean} checks the binary plane calculation \eqref{factor} and telescoping in Lemma~\ref{select} for arbitrary lists. \texttt{Collapse.lean} checks the last-row algebra for one and two repeated pairs at $c=2$. \texttt{Ports.lean}, retained from the first version, checks the six-port identity on 225 explicitly encoded ordered pairs. These results do not formalise transition parity, its graph applications or the centre search.
+
+The auxiliary tests compare the local formulas with 38,924 direct traces and check 9,330 repeated-location cases. Separate tour searches include the four threshold examples, every fixed-cycle complement at $n=2q+1$ for $1\le q\le4$, and the multiplicity identities on 3,089 two-circuit complements for $5\le n\le8$ in their applicable ranges. The supplement records the exact tests and outputs.
+
+\paragraph{Contribution.} Mack Grenfell is the named contributor. AI systems generated the research notes and most of the mathematics, code and exposition. Earlier Claude Opus work included the labelled extension and sharpness examples, the forbidden-link reduction and straight-vertex arguments. OpenAI Codex prepared and checked this revision, including the endpoint calculation, Lean additions and independent finite checks. No human mathematical verification, external peer review, full formal verification or priority is claimed.
 
 \begin{thebibliography}{9}
-\bibitem{gmz} J. Goedgebeur, B. Meersman and C. T. Zamfirescu, \href{https://arxiv.org/abs/1812.05650}{Graphs with few Hamiltonian cycles}, arXiv:1812.05650.
-\bibitem{sh} J. Sheehan, The multiplicity of Hamiltonian circuits in a graph, in \emph{Recent Advances in Graph Theory}, Academia, Prague, 1975, pp. 477--480.
-\bibitem{th} A. G. Thomason, Hamiltonian cycles and uniquely edge colourable graphs, Ann. Discrete Math. 3 (1978), 259--268.
+\small\setlength{\itemsep}{2pt}\setlength{\parskip}{0pt}
+\bibitem{bouchet} A.~Bouchet, Graphic presentation of isotropic systems, \emph{J. Combin. Theory Ser. B} \textbf{45} (1988), 58--76.
+\bibitem{cohen} G.~Cohen, A new algebraic technique for polynomial-time computing the number modulo 2 of Hamiltonian decompositions and similar partitions of a graph's edge set, \href{https://arxiv.org/abs/1005.2281}{arXiv:1005.2281} (2010).
+\bibitem{cl} M.~Cohn and A.~Lempel, Cycle decomposition by disjoint transpositions, \emph{J. Combin. Theory Ser. A} \textbf{13} (1972), 83--89.
+\bibitem{ckn} M.~Cygan, S.~Kratsch and J.~Nederlof, Fast Hamiltonicity checking via bases of perfect matchings, \emph{J. ACM} \textbf{65} (2018), no.~3, Article 12, 46 pp.
+\bibitem{gmz} J.~Goedgebeur, B.~Meersman and C.~T.~Zamfirescu, Graphs with few Hamiltonian cycles, \href{https://arxiv.org/abs/1812.05650}{arXiv:1812.05650}.
+\bibitem{vone} M.~Grenfell, Second Hamilton cycles from complementary circuits in quartic graphs, \href{https://hexagonmath.org/abs/2612.05620v1}{Hexagon 2612.05620v1}, 21 December 2026. \href{https://github.com/macklpgr/quartic-second-cycles/tree/v1}{Version 1 sources}.
+\bibitem{sheehan} J.~Sheehan, The multiplicity of Hamiltonian circuits in a graph, in \emph{Recent Advances in Graph Theory}, Academia, Prague, 1975, 477--480.
+\bibitem{thomason} A.~G.~Thomason, Hamiltonian cycles and uniquely edge colourable graphs, \emph{Ann. Discrete Math.} \textbf{3} (1978), 259--268.
+\bibitem{traldi} L.~Traldi, Binary nullity, Euler circuits and interlace polynomials, \href{https://arxiv.org/abs/0903.4405v2}{arXiv:0903.4405v2} (2009).
 \end{thebibliography}
 \end{document}

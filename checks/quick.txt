@@ -1,0 +1,25 @@
+260 coordinates, 203 independent equations, dimension 57
+Raw split variables 840, after connectivity 260, after parity 57
+Common evaluation space on 1057 entries in 763 table rows, rank 57
+Six-port encoding and sharp six-tour example checked
+Rejected a changed port mask, changed and truncated tables, and three invalid residual lists
+Opposite cyclic orders distinguished and a nonzero repeated-slot correction detected
+2 circuits, 6564 direct traces, 1902 duplicate cases
+3 circuits, 32360 direct traces, 7428 duplicate cases
+1 circuits, threshold example verified, 1 graphs and 12 tests one vertex above
+2 circuits, threshold example verified, 10 graphs and 290 tests one vertex above
+3 circuits, threshold example verified, 105 graphs and 2520 tests one vertex above
+4 circuits, threshold example verified, 1260 graphs and 6480 tests one vertex above
+5 10 graphs, 30 crossing cases, minimum multiplicity 6
+6 55 graphs, 192 crossing cases, minimum multiplicity 6
+7 357 graphs, 1435 crossing cases, minimum multiplicity 7
+8 2667 graphs, 12448 crossing cases, minimum multiplicity 8
+q=2 n=6 labelled factors=1 retain both=15 retain-and-avoid=36 failed=0
+q=2 n=7 labelled factors=7 retain both=147 retain-and-avoid=315 failed=0
+q=2 n=8 labelled factors=71 retain both=1936 retain-and-avoid=3936 failed=0
+q=2 n=9 labelled factors=741 retain both=25236 retain-and-avoid=49302 failed=0
+q=2 n=10 labelled factors=8199 retain both=338875 retain-and-avoid=644320 failed=0
+q=3 n=9 labelled factors=22 retain both=594 retain-and-avoid=594 failed=0
+q=3 n=10 labelled factors=525 retain both=16220 retain-and-avoid=16220 failed=0
+q=3 n=11 labelled factors=9405 retain both=328097 retain-and-avoid=328097 failed=0
+q=4 n=12 labelled factors=1415 retain both=20070 retain-and-avoid=0 failed=0

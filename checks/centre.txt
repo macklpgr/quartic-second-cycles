@@ -1,0 +1,15 @@
+Burnside 9 (3, 3, 3) 2399
+Burnside 10 (3, 3, 3) 124168
+Burnside 10 (3, 3, 4) 34642
+Burnside 11 (3, 3, 3) 3476865
+Burnside 11 (3, 3, 4) 2221250
+Burnside 11 (3, 3, 5) 123864
+Burnside 11 (3, 4, 4) 192704
+centre 9, shape 0, 2399 lists, 0 full-rank misses, 0 triangle tests, 0 joint lists, 0 joint cases, 0 unresolved
+centre 10, shape 0, 124168 lists, 0 full-rank misses, 0 triangle tests, 0 joint lists, 0 joint cases, 0 unresolved
+centre 10, shape 1, 34642 lists, 49 full-rank misses, 8541 triangle tests, 0 joint lists, 0 joint cases, 0 unresolved
+centre 11, shape 0, 3476865 lists, 28 full-rank misses, 5715 triangle tests, 0 joint lists, 0 joint cases, 0 unresolved
+centre 11, shape 1, 2221250 lists, 1317 full-rank misses, 258036 triangle tests, 0 joint lists, 0 joint cases, 0 unresolved
+centre 11, shape 2, 123864 lists, 13199 full-rank misses, 1821590 triangle tests, 0 joint lists, 0 joint cases, 0 unresolved
+centre 11, shape 3, 192704 lists, 0 full-rank misses, 0 triangle tests, 265 joint lists, 670 joint cases, 0 unresolved
+265 residual lists, 670 joint tests passed with raw coordinates
