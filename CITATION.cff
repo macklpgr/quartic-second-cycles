@@ -1,12 +1,12 @@
 cff-version: 1.2.0
-message: "Please cite the version 2 manuscript and identify the accompanying checks."
+message: "Please cite the version 3 manuscript and identify the accompanying checks."
 title: "Second Hamilton cycles from complementary circuits in quartic graphs"
 authors:
   - family-names: Grenfell
     given-names: Mack
     orcid: "https://orcid.org/0009-0009-6690-5121"
-version: "2"
-date-released: "2026-12-22"
+version: "3"
+date-released: "2026-12-23"
 repository-code: "https://github.com/macklpgr/quartic-second-cycles"
 abstract: "In a labelled loopless quartic graph with a tour C and q complementary circuits, assume n > 2q. If a tour edge e and a distinct edge f meet all complementary circuits, a second tour retains e and agrees with C on f. The supplement contains partial Lean proofs and finite checks, including a computer-assisted centre bound for four circuits. Research, code and writing were primarily AI-generated. No human mathematical verification, peer review or priority is claimed."
 preferred-citation:
@@ -16,6 +16,6 @@ preferred-citation:
     - family-names: Grenfell
       given-names: Mack
       orcid: "https://orcid.org/0009-0009-6690-5121"
-  version: "2"
+  version: "3"
   year: 2026
-  notes: "Manuscript dated 22 December 2026. Contributor Mack Grenfell. Primarily AI-generated, with partial automated verification. No human verification, peer review or priority claimed."
+  notes: "Manuscript dated 23 December 2026. Contributor Mack Grenfell. Primarily AI-generated, with partial automated verification. No human verification, peer review or priority claimed."

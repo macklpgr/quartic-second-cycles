@@ -1,14 +1,18 @@
 # Second Hamilton cycles from complementary circuits in quartic graphs
 
-Mack Grenfell, contributor · Version 2 · 22 December 2026
+Mack Grenfell, contributor · Version 3 · 23 December 2026
 
 [Paper](main.pdf) · [TeX](main.tex) · [Citation](CITATION.cff) · [Checksums](SHA256SUMS)
 
 Fix a tour $C$ in a loopless quartic multigraph with labelled edges. Its complement has $q$ circuits. Let $e$ be on the tour and $f$ any other edge. If $n>2q$ and every circuit contains an endpoint of $e$ or $f$, another tour keeps $e$ and agrees with $C$ on $f$. The four examples in Section 1 show why the inequality is strict. In a simple graph it holds automatically.
 
-## Changes from version 1
+## Change from version 2
 
-The [first manuscript](https://hexagonmath.org/abs/2612.05620v1) and its [versioned sources](https://github.com/macklpgr/quartic-second-cycles/tree/v1) are dated 21 December 2026. This revision is self-contained. The earlier proof routes and general path-cover discussion remain in that edition.
+Version 3 adds one note at the end of Section 7. The sufficient three-circuit statement there is a correct implication, but its condition is false in general. The [companion paper, version 2](https://github.com/macklpgr/quartic-forbidden-edges/tree/v2) gives a 54-vertex example with 14 forbidden links. The case of two links remains open. Claude Opus wrote the note and rechecked the example. All theorems, proofs and checks are those of [version 2](https://github.com/macklpgr/quartic-second-cycles/tree/v2).
+
+## Changes from version 1 to version 2
+
+The [first manuscript](https://hexagonmath.org/abs/2612.05620v1) and its [versioned sources](https://github.com/macklpgr/quartic-second-cycles/tree/v1) are dated 21 December 2026. Version 2 is self-contained. The earlier proof routes and general path-cover discussion remain in that edition.
 
 - Sections 2–5 prove the two-edge statement. This includes retaining both edges in the separated four-circuit case. When $q=3$, an edge internal to the middle circuit of a path of adjacencies may still be exceptional.
 - Section 6 gives at least four tours through a crossing edge when $q=2$ and $n>4$, or six with a Hamilton decomposition. Both counts include the original. It also gives the oriented parity identity and the four-tour consequence.
